@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nhận Key - BUFFLIKEFF.SITE | Xuân 2027</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #450710 0%, #190408 62%, #0a0103 100%);
+      color: #fff8e7;
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    /* Cánh hoa mai / đào rơi nhẹ nền năm mới */
+    .petal {
+      position: fixed;
+      top: -16px;
+      pointer-events: none;
+      z-index: 0;
+      border-radius: 100% 0 100% 0;
+      animation: petalFall linear forwards;
+    }
+
+    @keyframes petalFall {
+      0% {
+        transform: translateY(-16px) translateX(0) rotate(0deg);
+        opacity: 0.85;
+      }
+      50% {
+        transform: translateY(50vh) translateX(18px) rotate(180deg);
+        opacity: 0.65;
+      }
+      100% {
+        transform: translateY(105vh) translateX(-18px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-400 selection:text-red-950">
+
+  <!-- Thông báo nổi ngắn gọn (không dùng alert) -->
+  <div id="toastMsg" role="status" aria-live="polite"
+    class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden max-w-[92vw] w-max px-4 py-2 rounded-xl bg-[#2c050c] border border-amber-400 text-amber-200 text-xs font-bold shadow-[0_8px_24px_rgba(0,0,0,0.75)] text-center">
+  </div>
+
+  <!-- Khung hiển thị Key tối giản phong cách Xuân Bính Ngọ 2027 -->
+  <main class="relative z-10 w-full max-w-sm rounded-2xl bg-gradient-to-b from-[#29050c]/95 to-[#150307]/98 border-2 border-amber-400/85 p-5 shadow-[0_0_32px_rgba(250,204,21,0.22)] text-center space-y-4">
+    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-950/90 border border-amber-400/60 text-amber-300 text-[11px] font-extrabold tracking-wide uppercase">
+      <span>🧧</span>
+      <span>Xuân Bính Ngọ 2027</span>
+    </div>
+
+    <h1 class="text-lg font-black tracking-wide text-amber-300 uppercase">
+      Mã Key Của Bạn
+    </h1>
+
+    <!-- Khu vực nội dung chính: trạng thái hoặc Key cố định -->
+    <div id="contentArea" class="space-y-4">
+      <div class="py-6 px-3 rounded-xl bg-[#120205] border border-amber-400/30 text-xs font-semibold text-amber-200/85">
+        ⏳ Đang kiểm tra phiên và lấy Key...
+      </div>
+    </div>
+
+    <!-- Nút quay lại trang chủ -->
+    <a href="index.html" onclick="playLightClick()"
+      class="block w-full py-2.5 px-4 rounded-xl bg-red-950/85 hover:bg-red-900/90 border border-amber-400/55 text-amber-200 font-bold text-xs tracking-wide transition">
+      ← Quay Lại Trang Chủ
+    </a>
+  </main>
+
+  <script>
+    // Cấu hình đường dẫn Web App Google Apps Script
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx6ebsK2jCSo_zkt9NAvlXvKV3UQhbeXOlq1QbgpInLEz7Pb2QymU9ZQ3wW-z88-9Y3iw/exec";
+
+    // Khóa lưu trữ trong localStorage
+    const LOCKED_KEY_STORAGE = "tlz_locked_key_2027";
+    const LAST_KEY_STORAGE = "tiz_last_key";
+    const PENDING_TOKEN_STORAGE = "tiz_pending_token";
+    const CURRENT_UID_STORAGE = "tiz_current_uid";
+
+    // ==================== ÂM THANH CLICK NHẸ (WEB AUDIO API) ====================
+    let audioCtx = null;
+
+    function playLightClick() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!audioCtx) audioCtx = new AudioCtx();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(680, now);
+        osc.frequency.exponentialRampToValueAtTime(420, now + 0.045);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.08, now + 0.006);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.055);
+      } catch (e) {}
+    }
+
+    // ==================== TIỆN ÍCH NGÀY & THÔNG BÁO ====================
+    function getTodayDateStr() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    let toastTimeout = null;
+    function showToast(text) {
+      const el = document.getElementById("toastMsg");
+      if (!el) return;
+      el.textContent = text;
+      el.classList.remove("hidden");
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        el.classList.add("hidden");
+      }, 2600);
+    }
+
+    function startLightPetals() {
+      const colors = ["#facc15", "#fb7185", "#fde047"];
+      setInterval(() => {
+        if (document.hidden) return;
+        const petal = document.createElement("div");
+        petal.className = "petal";
+        const size = Math.random() * 4 + 6;
+        petal.style.width = size + "px";
+        petal.style.height = size + "px";
+        petal.style.left = Math.random() * window.innerWidth + "px";
+        petal.style.background = colors[Math.floor(Math.random() * colors.length)];
+        petal.style.animationDuration = (Math.random() * 4 + 5) + "s";
+        document.body.appendChild(petal);
+        setTimeout(() => petal.remove(), 9500);
+      }, 500);
+    }
+
+    // ==================== KHÓA & ĐỌC KEY CỐ ĐỊNH THEO PHIÊN / NGÀY ====================
+    function readLockedRecord() {
+      try {
+        const raw = localStorage.getItem(LOCKED_KEY_STORAGE);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object" || !parsed.key) return null;
+        if (parsed.date !== getTodayDateStr()) return null;
+        return parsed;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveLockedKey(keyValue, tokenValue, uidValue) {
+      const cleanKey = String(keyValue || "").trim();
+      if (!cleanKey) return;
+
+      const record = {
+        key: cleanKey,
+        token: tokenValue || "",
+        uid: uidValue || "",
+        date: getTodayDateStr()
+      };
+
+      localStorage.setItem(LOCKED_KEY_STORAGE, JSON.stringify(record));
+      localStorage.setItem(LAST_KEY_STORAGE, cleanKey);
+      if (uidValue) {
+        localStorage.setItem(CURRENT_UID_STORAGE, uidValue);
+      }
+    }
+
+    // ==================== HIỂN THỊ GIAO DIỆN KEY ====================
+    function renderKeyDisplay(keyValue) {
+      const area = document.getElementById("contentArea");
+      if (!area) return;
+
+      const safeKey = String(keyValue);
+      area.innerHTML = `
+        <div class="p-4 rounded-xl bg-[#120205] border-2 border-dashed border-amber-400 shadow-inner">
+          <div id="finalKeyValue" class="text-lg sm:text-xl font-black tracking-wider text-amber-300 break-all select-all">
+            ${escapeHtml(safeKey)}
+          </div>
+        </div>
+
+        <button type="button" id="copyKeyBtn" onclick="handleCopyKey()"
+          class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 text-red-950 font-black text-xs sm:text-sm uppercase tracking-wide shadow-[0_4px_16px_rgba(250,204,21,0.35)] hover:brightness-105 active:scale-98 transition cursor-pointer">
+          📋 Sao Chép Key
+        </button>
+      `;
+    }
+
+    function renderErrorDisplay(message) {
+      const area = document.getElementById("contentArea");
+      if (!area) return;
+
+      area.innerHTML = `
+        <div class="p-4 rounded-xl bg-[#140205] border border-red-500/60 text-xs font-bold text-red-300 leading-relaxed">
+          ${escapeHtml(message)}
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function handleCopyKey() {
+      playLightClick();
+      const keyEl = document.getElementById("finalKeyValue");
+      const keyText = keyEl ? keyEl.textContent.trim() : "";
+      if (!keyText) return;
+
+      let copied = false;
+      try {
+        const tempInput = document.createElement("textarea");
+        tempInput.value = keyText;
+        tempInput.setAttribute("readonly", "");
+        tempInput.style.position = "fixed";
+        tempInput.style.opacity = "0";
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        copied = document.execCommand("copy");
+        document.body.removeChild(tempInput);
+      } catch (e) {
+        copied = false;
+      }
+
+      if (!copied && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(keyText).catch(() => {});
+      }
+
+      localStorage.setItem(LAST_KEY_STORAGE, keyText);
+      showToast("📋 Đã sao chép Key!");
+    }
+
+    // ==================== LUỒNG KHỞI TẠO & XÁC THỰC ====================
+    async function initKeyPage() {
+      startLightPetals();
+
+      // 1. Luôn ưu tiên Key đã khóa trong ngày hiện tại trước: reload/F5 sẽ giữ nguyên đúng Key này
+      const lockedRecord = readLockedRecord();
+      if (lockedRecord && lockedRecord.key) {
+        localStorage.setItem(LAST_KEY_STORAGE, lockedRecord.key);
+        renderKeyDisplay(lockedRecord.key);
+        return;
+      }
+
+      // 2. Lấy token & uid từ URL query params hoặc localStorage
+      const params = new URLSearchParams(window.location.search);
+      const token = (params.get("token") || localStorage.getItem(PENDING_TOKEN_STORAGE) || "").trim();
+      const uid = (params.get("uid") || localStorage.getItem(CURRENT_UID_STORAGE) || "").trim();
+
+      if (uid) {
+        localStorage.setItem(CURRENT_UID_STORAGE, uid);
+      }
+
+      // 3. Nếu không có token hợp lệ và cũng chưa có Key khóa sẵn trong ngày -> báo rõ thiếu token / chưa vượt link
+      if (!token) {
+        renderErrorDisplay("❌ Bạn chưa vượt link hoặc thiếu Token xác thực hợp lệ.");
+        return;
+      }
+
+      // 4. Gọi Google Apps Script để nhận Key lần đầu rồi khóa cố định vào localStorage
+      try {
+        const endpoint = `${SCRIPT_URL}?action=generate_key&token=${encodeURIComponent(token)}&uid=${encodeURIComponent(uid)}`;
+        const response = await fetch(endpoint);
+        const data = await response.json();
+
+        if (data && data.status === "success" && data.key) {
+          saveLockedKey(data.key, token, uid);
+          localStorage.removeItem(PENDING_TOKEN_STORAGE);
+          renderKeyDisplay(data.key);
+        } else {
+          const errMsg = (data && data.message) ? data.message : "❌ Token không hợp lệ hoặc đã hết hạn.";
+          renderErrorDisplay(`❌ ${errMsg}`);
+        }
+      } catch (err) {
+        renderErrorDisplay("❌ Không thể kết nối tới máy chủ lấy Key. Vui lòng kiểm tra lại SCRIPT_URL.");
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", initKeyPage);
+  </script>
+</body>
+</html>
