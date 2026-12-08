@@ -1,0 +1,6 @@
+{
+  "functions": {
+    "api/proxy.js": { "maxDuration": 60 },
+    "api/shorten.js": { "maxDuration": 30 }
+  }
+}
