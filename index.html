@@ -1414,36 +1414,8 @@
       return false;
     }
 
-    // ==================== GỌI API DÙNG CHUNG (timeout + JSON an toàn) ====================
-    async function apiRequest(url, options = {}, timeoutMs = 45000) {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeoutMs);
-      try {
-        const res = await fetch(url, { cache: "no-store", ...options, signal: controller.signal });
-        const text = await res.text();
-        try {
-          return JSON.parse(text);
-        } catch (parseErr) {
-          throw new Error("Máy chủ trả về dữ liệu không hợp lệ, vui lòng thử lại sau.");
-        }
-      } catch (err) {
-        if (err && err.name === "AbortError") {
-          throw new Error("Máy chủ phản hồi quá lâu, vui lòng thử lại.");
-        }
-        throw err;
-      } finally {
-        clearTimeout(timer);
-      }
-    }
-
-    // ==================== LẤY KEY: 3 LINK RÚT GỌN -> TOKEN.HTML -> TỰ ĐIỀN KEY ====================
-    const KEY_PATTERN = /^TLZ-[A-Z0-9-]{4,30}$/;
-    let isGetKeyBusy = false;
-
     async function goToGetKey() {
       playClickSound();
-      if (isGetKeyBusy) return;
-
       const uid = document.getElementById("uidInput").value.trim();
       if (!uid) {
         showAppPopup("warn", "Chưa nhập UID", "Bạn chưa nhập UID. Vui lòng nhập ID Game (UID) trước khi bấm Lấy Key!");
@@ -1455,68 +1427,30 @@
       }
 
       const msgEl = document.getElementById("homeStatusMsg");
-      isGetKeyBusy = true;
       msgEl.style.color = "#fde047";
-      msgEl.textContent = "Đang tạo phiên lấy Key bảo mật...";
-      showAppPopup("loading", "Vui lòng chờ", "Đang tạo phiên lấy Key và chuẩn bị 3 link vượt...");
+      msgEl.textContent = "Đang khởi tạo phiên làm việc bảo mật...";
+      showAppPopup("loading", "Vui lòng chờ", "Đang khởi tạo phiên làm việc bảo mật...");
 
       try {
-        const data = await apiRequest(`${SCRIPT_URL}?action=create_onetime_token&uid=${encodeURIComponent(uid)}`);
+        const res = await fetch(`${SCRIPT_URL}?action=create_onetime_token&uid=${encodeURIComponent(uid)}`);
+        const data = await res.json();
 
-        if (data && data.status === "success" && data.token && data.redirectUrl) {
+        if (data.status === "success") {
+          const uniqueToken = data.token;
           localStorage.setItem("tiz_current_uid", uid);
-          localStorage.setItem("tiz_pending_token", String(data.token));
-          msgEl.style.color = "#4ade80";
-          msgEl.textContent = "Đang chuyển sang link vượt 1/3...";
-          window.location.href = String(data.redirectUrl);
-          return;
+          localStorage.setItem("tiz_pending_token", uniqueToken);
+          window.location.href = "https://link4m.net/Qqc0BYZn";
+        } else {
+          msgEl.style.color = "#f87171";
+          msgEl.textContent = "Lỗi tạo phiên: " + (data.message || "Không xác định");
+          hideAppPopup();
+          showAppPopup("error", "Lấy Key thất bại", "Lỗi tạo phiên: " + (data.message || "Không xác định"));
         }
-
-        throw new Error((data && data.message) || "Không xác định");
-      } catch (err) {
-        const text = "Lỗi tạo phiên: " + (err.message || "Không xác định");
-        msgEl.style.color = "#f87171";
-        msgEl.textContent = text;
-        hideAppPopup();
-        showAppPopup("error", "Lấy Key thất bại", text);
-      } finally {
-        isGetKeyBusy = false;
-      }
-    }
-
-    // Quay lại từ token.html (?key=TLZ-...) hoặc đọc tiz_last_key: điền sẵn Key, xóa ?key= trên URL
-    function consumeKeyFromUrl() {
-      let url;
-      try {
-        url = new URL(window.location.href);
       } catch (e) {
-        return;
-      }
-
-      const keyFromUrl = (url.searchParams.get("key") || "").trim().toUpperCase();
-      const keyFromStorage = (localStorage.getItem("tiz_last_key") || "").trim().toUpperCase();
-      const validFromUrl = KEY_PATTERN.test(keyFromUrl);
-      const finalKey = validFromUrl
-        ? keyFromUrl
-        : (KEY_PATTERN.test(keyFromStorage) ? keyFromStorage : "");
-
-      if (url.searchParams.has("key")) {
-        url.searchParams.delete("key");
-        window.history.replaceState({}, document.title, url.pathname + url.search + url.hash);
-      }
-
-      if (!finalKey) return;
-
-      document.getElementById("keyInput").value = finalKey;
-      localStorage.setItem("tiz_last_key", finalKey);
-
-      if (validFromUrl) {
-        const msgEl = document.getElementById("homeStatusMsg");
-        if (msgEl) {
-          msgEl.style.color = "#4ade80";
-          msgEl.textContent = "Đã nhận Key " + finalKey + " • Sẵn sàng buff like!";
-        }
-        showToast("Đã nhận Key! Bấm Tiến hành buff like để hoàn tất.");
+        msgEl.style.color = "#f87171";
+        msgEl.textContent = "Lỗi kết nối đến máy chủ! Vui lòng kiểm tra biến môi trường SCRIPT_URL trên Vercel.";
+        hideAppPopup();
+        showAppPopup("error", "Lấy Key thất bại", "Lỗi kết nối đến máy chủ! Vui lòng kiểm tra lại SCRIPT_URL trên Vercel.");
       }
     }
 
@@ -1536,7 +1470,7 @@
       if (isBuffRunning) return;
 
       const uid = document.getElementById("uidInput").value.trim();
-      const key = document.getElementById("keyInput").value.trim().toUpperCase();
+      const key = document.getElementById("keyInput").value.trim();
       const msgEl = document.getElementById("homeStatusMsg");
 
       if (!uid) {
@@ -1575,13 +1509,19 @@
       showAppPopup("loading", "Đang xử lý buff like", "Đang xác minh Key và buff like cho UID " + uid + ", vui lòng chờ...");
 
       try {
-        const data = await apiRequest(SCRIPT_URL, {
+        const response = await fetch(SCRIPT_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "verify_and_buff", uid: uid, key: key })
+          body: JSON.stringify({
+            action: "verify_and_buff",
+            uid: uid,
+            key: key
+          })
         });
+        const data = await response.json();
+        isBuffRunning = false;
 
-        if (data && data.status === "success") {
+        if (data.status === "success") {
           localStorage.removeItem("tiz_last_key");
           document.getElementById("keyInput").value = "";
 
@@ -1590,6 +1530,7 @@
 
           const successMessage = data.message || `Buff like thành công cho UID ${uid} (+200 like) • Hôm nay đã MAX LƯỢT TRONG NGÀY!`;
           addHistoryEntry(uid, successMessage);
+          syncBuffHomeUI();
 
           if (msgEl) {
             msgEl.style.color = "#4ade80";
@@ -1597,22 +1538,21 @@
           }
           showAppPopup("success", "Buff like thành công", successMessage);
         } else {
-          const errText = (data && data.message) || "Mã Key không hợp lệ hoặc đã được sử dụng!";
+          syncBuffHomeUI();
           if (msgEl) {
             msgEl.style.color = "#f87171";
-            msgEl.textContent = errText;
+            msgEl.textContent = data.message || "Mã Key không hợp lệ hoặc đã được sử dụng!";
           }
-          showAppPopup("error", "Buff like thất bại", errText);
+          showAppPopup("error", "Buff like thất bại", data.message || "Mã Key không hợp lệ hoặc đã hết hạn!");
         }
       } catch (err) {
-        if (msgEl) {
-          msgEl.style.color = "#f87171";
-          msgEl.textContent = "Không thể kết nối đến Server: " + (err.message || "vui lòng thử lại.");
-        }
-        showAppPopup("error", "Buff like thất bại", "Không thể kết nối đến Server! " + (err.message || "Vui lòng thử lại sau."));
-      } finally {
         isBuffRunning = false;
         syncBuffHomeUI();
+        if (msgEl) {
+          msgEl.style.color = "#f87171";
+          msgEl.textContent = "Không thể kết nối đến Server! Kiểm tra lại biến SCRIPT_URL trên Vercel.";
+        }
+        showAppPopup("error", "Buff like thất bại", "Không thể kết nối đến Server! Kiểm tra lại SCRIPT_URL trên Vercel.");
       }
     }
 
@@ -1698,7 +1638,7 @@
         isTopupBusy = true;
         renderTopupGameTab();
 
-        const verifyData = await apiRequest(SCRIPT_URL, {
+        const verifyRes = await fetch(SCRIPT_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
@@ -1708,6 +1648,7 @@
             deviceId: devId
           })
         });
+        const verifyData = await verifyRes.json();
 
         if (!verifyData || !verifyData.callbackVerified) {
           isTopupBusy = false;
@@ -1720,7 +1661,7 @@
           return;
         }
 
-        const claimData = await apiRequest(SCRIPT_URL, {
+        const claimRes = await fetch(SCRIPT_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
@@ -1731,6 +1672,7 @@
             date: getTodayKey()
           })
         });
+        const claimData = await claimRes.json();
         isTopupBusy = false;
 
         if (claimData && claimData.status === "success" && claimData.tokenValid === true) {
@@ -1781,7 +1723,8 @@
       isTopupBusy = true;
       renderTopupGameTab();
       try {
-        const data = await apiRequest(`${SCRIPT_URL}?action=create_topup_link_token&step=${nextStep}&deviceId=${encodeURIComponent(devId)}&date=${encodeURIComponent(getTodayKey())}`);
+        const res = await fetch(`${SCRIPT_URL}?action=create_topup_link_token&step=${nextStep}&deviceId=${encodeURIComponent(devId)}&date=${encodeURIComponent(getTodayKey())}`);
+        const data = await res.json();
         isTopupBusy = false;
 
         if (data && data.status === "success" && data.token && data.redirectUrl) {
@@ -2262,7 +2205,6 @@
       if (savedUid) document.getElementById("uidInput").value = savedUid;
       if (savedKey) document.getElementById("keyInput").value = savedKey;
 
-      consumeKeyFromUrl();
       consumeTopupCallbackAndAutoClaim();
     });
   </script>
