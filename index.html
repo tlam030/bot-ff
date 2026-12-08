@@ -1406,7 +1406,7 @@
 
     function isUidBlocked(uid) {
       if (/^\d{5,12}$/.test(uid)) {
-        if (/^(\d) \1+$/.test(uid) || uid.startsWith("0")) return true;
+        if (/^(\d) +$/.test(uid) || uid.startsWith("0")) return true;
       }
       const prefix = parseInt(uid.substring(0, 4), 10);
       if (prefix >= 1889 && prefix <= 1900) return true;
