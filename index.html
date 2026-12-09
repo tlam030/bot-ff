@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BUFFLIKEFF.SITE - XUÂN BÍNH NGỌ 2027</title>
+  <title>BUFFLIKEFF.SITE - GIÁNG SINH AN LÀNH 2026</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
@@ -15,11 +15,11 @@
 
     body {
       background:
-        radial-gradient(ellipse 85% 45% at 50% -10%, rgba(220, 38, 38, 0.38) 0%, transparent 70%),
-        radial-gradient(circle at 15% 30%, rgba(250, 204, 21, 0.08) 0%, transparent 45%),
-        radial-gradient(circle at 85% 75%, rgba(185, 28, 28, 0.22) 0%, transparent 50%),
-        linear-gradient(180deg, #2b040a 0%, #120205 55%, #080102 100%);
-      color: #fff8e7;
+        radial-gradient(ellipse 90% 48% at 50% -10%, rgba(14, 165, 233, 0.35) 0%, transparent 70%),
+        radial-gradient(circle at 15% 28%, rgba(220, 38, 38, 0.24) 0%, transparent 46%),
+        radial-gradient(circle at 85% 75%, rgba(16, 185, 129, 0.2) 0%, transparent 50%),
+        linear-gradient(180deg, #07192d 0%, #06101e 55%, #030811 100%);
+      color: #f8fafc;
       min-height: 100vh;
       margin: 0;
       overflow-x: hidden;
@@ -31,39 +31,40 @@
       inset: 0;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.045;
-      background-image: radial-gradient(#facc15 1px, transparent 1px);
+      opacity: 0.055;
+      background-image: radial-gradient(#e0f2fe 1px, transparent 1px);
       background-size: 22px 22px;
     }
 
-    .royal-card {
-      background: linear-gradient(165deg, rgba(44, 6, 13, 0.94) 0%, rgba(20, 3, 7, 0.97) 100%);
+    .xmas-card {
+      background: linear-gradient(165deg, rgba(11, 31, 56, 0.94) 0%, rgba(6, 17, 34, 0.97) 100%);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border: 1.5px solid rgba(250, 204, 21, 0.55);
+      border: 1.5px solid rgba(125, 211, 252, 0.45);
       box-shadow:
         0 18px 40px -10px rgba(0, 0, 0, 0.85),
-        0 0 28px rgba(250, 204, 21, 0.14),
-        inset 0 1px 0 rgba(254, 240, 138, 0.28);
+        0 0 28px rgba(56, 189, 248, 0.16),
+        inset 0 1px 0 rgba(224, 242, 254, 0.28);
     }
 
-    .btn-gold-shimmer {
+    .btn-xmas-shimmer {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(135deg, #fde047 0%, #facc15 45%, #f59e0b 100%);
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 48%, #991b1b 100%);
+      border: 1px solid rgba(254, 240, 138, 0.65);
       box-shadow:
-        0 6px 20px rgba(245, 158, 11, 0.38),
-        inset 0 1px 1px rgba(255, 255, 255, 0.65);
+        0 6px 20px rgba(220, 38, 38, 0.45),
+        inset 0 1px 1px rgba(255, 255, 255, 0.45);
     }
 
-    .btn-gold-shimmer::after {
+    .btn-xmas-shimmer::after {
       content: "";
       position: absolute;
       top: -50%;
       left: -60%;
       width: 40%;
       height: 200%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
       transform: rotate(25deg);
       animation: shimmerSweep 3.2s infinite ease-in-out;
     }
@@ -73,38 +74,52 @@
       100% { left: 140%; }
     }
 
-    .petal {
+    .snowflake {
       position: fixed;
       top: -18px;
       pointer-events: none;
       z-index: 15;
-      border-radius: 100% 0 100% 0;
-      box-shadow: 0 0 6px rgba(250, 204, 21, 0.35);
-      animation: petalFall linear forwards;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 30%, rgba(186, 230, 253, 0.8) 100%);
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.75);
+      animation: snowFall linear forwards;
     }
 
-    @keyframes petalFall {
+    @keyframes snowFall {
       0% {
-        transform: translateY(-18px) translateX(0) rotate(0deg);
-        opacity: 0.92;
+        transform: translateY(-18px) translateX(0);
+        opacity: 0.95;
       }
       50% {
-        transform: translateY(50vh) translateX(24px) rotate(180deg);
-        opacity: 0.78;
+        transform: translateY(50vh) translateX(22px);
+        opacity: 0.85;
       }
       100% {
-        transform: translateY(105vh) translateX(-20px) rotate(360deg);
+        transform: translateY(105vh) translateX(-18px);
         opacity: 0;
       }
     }
 
-    @keyframes lanternSway {
-      0%, 100% { transform: rotate(-4deg); }
-      50% { transform: rotate(4deg); }
+    /* Dây đèn Noel nhấp nháy */
+    .xmas-bulb {
+      animation: bulbBlink 1.6s infinite alternate ease-in-out;
     }
-    .lantern-swing {
+    .xmas-bulb:nth-child(2n) { animation-delay: 0.4s; }
+    .xmas-bulb:nth-child(3n) { animation-delay: 0.8s; }
+    .xmas-bulb:nth-child(4n) { animation-delay: 1.2s; }
+
+    @keyframes bulbBlink {
+      0% { opacity: 0.45; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.08); }
+    }
+
+    @keyframes bellSwing {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(6deg); }
+    }
+    .bell-swing {
       transform-origin: top center;
-      animation: lanternSway 3.6s ease-in-out infinite;
+      animation: bellSwing 3.2s ease-in-out infinite;
     }
 
     .tab-page {
@@ -131,13 +146,13 @@
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .lixi-card {
+    .gift-card {
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
-    .lixi-card:hover:not(:disabled) {
+    .gift-card:hover:not(:disabled) {
       transform: translateY(-3px) scale(1.02);
-      box-shadow: 0 10px 22px rgba(250, 204, 21, 0.36);
+      box-shadow: 0 10px 22px rgba(56, 189, 248, 0.35);
     }
 
     ::-webkit-scrollbar {
@@ -145,15 +160,16 @@
       height: 5px;
     }
     ::-webkit-scrollbar-track {
-      background: #140205;
+      background: #040d1a;
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(250, 204, 21, 0.35);
+      background: rgba(125, 211, 252, 0.35);
       border-radius: 999px;
     }
+
     /* ===== POPUP THÔNG BÁO CHUNG ===== */
     .pop-overlay {
-      background: rgba(8, 1, 2, 0.82);
+      background: rgba(3, 8, 17, 0.84);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       opacity: 0;
@@ -173,7 +189,7 @@
       width: 260px;
       height: 260px;
       transform: translateX(-50%);
-      background: radial-gradient(circle, var(--glow, rgba(250,204,21,0.35)) 0%, transparent 65%);
+      background: radial-gradient(circle, var(--glow, rgba(56,189,248,0.35)) 0%, transparent 65%);
       pointer-events: none;
     }
     .pop-card::before {
@@ -181,7 +197,7 @@
       position: absolute;
       inset: 6px;
       border-radius: 22px;
-      border: 1px dashed rgba(250, 204, 21, 0.22);
+      border: 1px dashed rgba(125, 211, 252, 0.25);
       pointer-events: none;
     }
     .pop-spin { animation: popSpin 1.1s linear infinite; }
@@ -202,15 +218,15 @@
     }
     .pop-pulse { animation: popPulse 1.8s ease-in-out infinite; }
     @keyframes popPulse {
-      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 4px rgba(250,204,21,0.3)); }
-      50% { transform: scale(1.06); filter: drop-shadow(0 0 12px rgba(250,204,21,0.7)); }
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 4px rgba(56,189,248,0.35)); }
+      50% { transform: scale(1.06); filter: drop-shadow(0 0 12px rgba(56,189,248,0.75)); }
     }
     .pop-bar {
       position: relative;
       display: none;
       height: 4px;
       border-radius: 999px;
-      background: rgba(250, 204, 21, 0.15);
+      background: rgba(125, 211, 252, 0.15);
       overflow: hidden;
     }
     .pop-bar.on { display: block; }
@@ -219,7 +235,7 @@
       top: 0;
       bottom: 0;
       width: 40%;
-      background: linear-gradient(90deg, transparent, #fde047, #f59e0b, transparent);
+      background: linear-gradient(90deg, transparent, #38bdf8, #ef4444, transparent);
       animation: popBar 1.3s ease-in-out infinite;
     }
     @keyframes popBar {
@@ -245,84 +261,82 @@
     }
   </style>
 </head>
-<body class="antialiased selection:bg-amber-400 selection:text-red-950">
+<body class="antialiased selection:bg-rose-500 selection:text-white">
 
   <!-- Banner thông báo nổi -->
-  <div id="toastBanner" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[120] hidden max-w-[92vw] w-max px-4 py-3 rounded-2xl bg-[#26050b]/95 backdrop-blur-md border border-amber-400/80 text-amber-100 text-xs font-bold shadow-[0_12px_32px_rgba(0,0,0,0.85)] flex items-center gap-2">
+  <div id="toastBanner" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[120] hidden max-w-[92vw] w-max px-4 py-3 rounded-2xl bg-[#081b33]/95 backdrop-blur-md border border-sky-300/75 text-sky-100 text-xs font-bold shadow-[0_12px_32px_rgba(0,0,0,0.85)] flex items-center gap-2">
   </div>
 
   <!-- ==================== TOPBAR CỐ ĐỊNH ==================== -->
-  <header class="fixed top-0 left-0 right-0 z-40 h-15 bg-[#1d0308]/95 backdrop-blur-xl border-b border-amber-400/45 px-3.5 py-2 flex items-center justify-between shadow-[0_6px_24px_rgba(0,0,0,0.65)]">
+  <header class="fixed top-0 left-0 right-0 z-40 h-15 bg-[#061426]/95 backdrop-blur-xl border-b border-sky-400/35 px-3.5 py-2 flex items-center justify-between shadow-[0_6px_24px_rgba(0,0,0,0.65)]">
     <div class="flex items-center gap-2.5 min-w-0">
-      <!-- Nút Hamburger Menu Custom SVG -->
-      <button type="button" onclick="toggleSidebar(true)" aria-label="Mở menu" class="w-10 h-10 rounded-xl bg-gradient-to-b from-red-900/90 to-red-950 border border-amber-400/55 text-amber-300 hover:border-amber-300 active:scale-95 transition cursor-pointer shrink-0 flex items-center justify-center shadow-inner">
+      <!-- Nút Hamburger Menu -->
+      <button type="button" onclick="toggleSidebar(true)" aria-label="Mở menu" class="w-10 h-10 rounded-xl bg-gradient-to-b from-slate-800/90 to-slate-950 border border-sky-400/50 text-sky-300 hover:border-sky-300 active:scale-95 transition cursor-pointer shrink-0 flex items-center justify-center shadow-inner">
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
-          <rect x="3" y="5" width="18" height="2.4" rx="1.2" fill="#fde047"/>
-          <rect x="3" y="10.8" width="13" height="2.4" rx="1.2" fill="#facc15"/>
-          <rect x="3" y="16.6" width="18" height="2.4" rx="1.2" fill="#f59e0b"/>
+          <rect x="3" y="5" width="18" height="2.4" rx="1.2" fill="#ef4444"/>
+          <rect x="3" y="10.8" width="13" height="2.4" rx="1.2" fill="#38bdf8"/>
+          <rect x="3" y="16.6" width="18" height="2.4" rx="1.2" fill="#10b981"/>
         </svg>
       </button>
 
-      <!-- Logo Thương Hiệu -->
+      <!-- Logo Thương Hiệu Noel -->
       <button type="button" onclick="switchTab('home')" class="flex items-center gap-2 min-w-0 cursor-pointer text-left group">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-300 via-amber-500 to-red-700 p-[1.5px] shrink-0 shadow-[0_0_12px_rgba(250,204,21,0.35)]">
-          <div class="w-full h-full rounded-[10px] bg-[#220409] flex items-center justify-center">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500 via-red-600 to-emerald-600 p-[1.5px] shrink-0 shadow-[0_0_12px_rgba(239,68,68,0.45)]">
+          <div class="w-full h-full rounded-[10px] bg-[#07182c] flex items-center justify-center">
+            <!-- Icon Cây Thông Noel -->
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
-              <defs>
-                <linearGradient id="logoFlame" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#fef08a"/>
-                  <stop offset="55%" stop-color="#facc15"/>
-                  <stop offset="100%" stop-color="#ea580c"/>
-                </linearGradient>
-              </defs>
-              <path d="M13.5 2c.3 2.7-1.1 4.6-2.7 6.2-1.4 1.4-2.8 2.8-2.8 5.1 0 2.5 1.9 4.5 4.4 4.7-1.1-.9-1.6-2.2-1.4-3.7.2-1.5 1.2-2.6 2.3-3.7.4 1.6 1.6 2.5 2.4 3.7.8 1.2 1.1 2.8.2 4.3 2.5-.9 4.1-3.3 4.1-6.1 0-4.2-3.1-7.8-6.5-10.5z" fill="url(#logoFlame)"/>
+              <path d="M12 2L6.5 9h3L5 14.5h3.5L4.5 20h15l-4-5.5H19L14.5 9h3L12 2z" fill="#10b981"/>
+              <rect x="10.5" y="20" width="3" height="2.5" rx="0.5" fill="#92400e"/>
+              <circle cx="12" cy="2" r="1.4" fill="#fde047"/>
+              <circle cx="10" cy="11.5" r="1" fill="#ef4444"/>
+              <circle cx="14.5" cy="16.5" r="1" fill="#facc15"/>
             </svg>
           </div>
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
-            <span class="text-xs sm:text-sm font-black tracking-tight bg-gradient-to-r from-amber-100 via-yellow-300 to-amber-500 bg-clip-text text-transparent truncate">
+            <span class="text-xs sm:text-sm font-black tracking-tight bg-gradient-to-r from-white via-sky-200 to-rose-300 bg-clip-text text-transparent truncate">
               BUFFLIKEFF.SITE
             </span>
-            <span class="px-1.5 py-0.5 rounded-md text-[9px] font-black bg-gradient-to-r from-amber-300 to-amber-500 text-red-950 shrink-0 shadow-sm">
-              2027
+            <span class="px-1.5 py-0.5 rounded-md text-[9px] font-black bg-gradient-to-r from-rose-500 to-red-600 text-white shrink-0 shadow-sm border border-amber-300/60">
+              NOEL
             </span>
           </div>
-          <div class="text-[9.5px] font-semibold text-amber-300/70 hidden sm:block">Xuân Bính Ngọ • VIP Portal</div>
+          <div class="text-[9.5px] font-semibold text-sky-300/75 hidden sm:block">Giáng Sinh An Lành • VIP Portal</div>
         </div>
       </button>
     </div>
 
     <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-      <!-- Pill Số Dư Xu Custom Coin SVG -->
-      <button type="button" onclick="switchTab('topup-game')" class="h-10 px-2.5 sm:px-3 rounded-xl bg-gradient-to-b from-[#330710] to-[#1a0307] border border-amber-400/65 text-amber-200 text-xs font-extrabold flex items-center gap-1.5 hover:border-amber-300 transition cursor-pointer shadow-[0_2px_10px_rgba(250,204,21,0.18)]" title="Số dư Xu hiện tại">
+      <!-- Pill Số Dư Xu -->
+      <button type="button" onclick="switchTab('topup-game')" class="h-10 px-2.5 sm:px-3 rounded-xl bg-gradient-to-b from-[#0d2747] to-[#061529] border border-sky-400/55 text-sky-100 text-xs font-extrabold flex items-center gap-1.5 hover:border-sky-300 transition cursor-pointer shadow-[0_2px_10px_rgba(56,189,248,0.2)]" title="Số dư Xu hiện tại">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none">
           <circle cx="12" cy="12" r="9.5" fill="#facc15" stroke="#fef08a" stroke-width="1.4"/>
           <circle cx="12" cy="12" r="6.3" stroke="#92400e" stroke-width="1.2" stroke-dasharray="2 1.5"/>
           <rect x="10.2" y="10.2" width="3.6" height="3.6" rx="0.6" fill="#78350f"/>
         </svg>
         <span id="headerXuBalance" class="text-amber-300 font-black">0</span>
-        <span class="hidden sm:inline text-amber-200/80">Xu</span>
+        <span class="hidden sm:inline text-sky-200/80">Xu</span>
       </button>
 
-      <!-- Nút Bật/Tắt Âm Thanh Custom SVG -->
-      <button type="button" id="soundToggleBtn" onclick="toggleSoundEnabled()" aria-label="Bật hoặc tắt âm thanh" class="w-10 h-10 rounded-xl bg-red-950/90 border border-amber-400/50 text-amber-300 hover:border-amber-300 active:scale-95 transition cursor-pointer shrink-0 flex items-center justify-center" title="Bật/Tắt âm thanh">
+      <!-- Nút Bật/Tắt Âm Thanh -->
+      <button type="button" id="soundToggleBtn" onclick="toggleSoundEnabled()" aria-label="Bật hoặc tắt âm thanh" class="w-10 h-10 rounded-xl bg-slate-900/90 border border-sky-400/45 text-sky-300 hover:border-sky-300 active:scale-95 transition cursor-pointer shrink-0 flex items-center justify-center" title="Bật/Tắt âm thanh">
         <span id="soundToggleIcon" class="flex items-center justify-center">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#facc15" fill-opacity="0.25"/>
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#38bdf8" fill-opacity="0.25"/>
             <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
             <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
           </svg>
         </span>
       </button>
 
-      <!-- Nút Thông Báo Custom Bell SVG -->
-      <button type="button" onclick="openModal('noticeModal')" aria-label="Thông báo" class="relative w-10 h-10 rounded-xl bg-red-950/90 border border-amber-400/50 text-amber-300 hover:border-amber-300 active:scale-95 transition cursor-pointer shrink-0 flex items-center justify-center" title="Thông báo">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" fill="#facc15" fill-opacity="0.2"/>
+      <!-- Nút Thông Báo -->
+      <button type="button" onclick="openModal('noticeModal')" aria-label="Thông báo" class="relative w-10 h-10 rounded-xl bg-slate-900/90 border border-sky-400/45 text-sky-300 hover:border-sky-300 active:scale-95 transition cursor-pointer shrink-0 flex items-center justify-center" title="Thông báo">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" fill="#38bdf8" fill-opacity="0.2"/>
           <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
         </svg>
-        <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-gradient-to-br from-rose-500 to-red-700 border border-amber-300 text-[9px] font-black text-amber-100 flex items-center justify-center shadow">
+        <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-gradient-to-br from-rose-500 to-red-700 border border-amber-200 text-[9px] font-black text-white flex items-center justify-center shadow">
           !
         </span>
       </button>
@@ -332,25 +346,23 @@
   <!-- ==================== SIDEBAR MENU TRƯỢT NGANG ==================== -->
   <div id="sidebarBackdrop" onclick="toggleSidebar(false)" class="fixed inset-0 z-40 bg-black/75 backdrop-blur-xs hidden"></div>
 
-  <aside id="sidebarDrawer" class="fixed top-0 left-0 bottom-0 z-50 w-72 max-w-[84vw] bg-gradient-to-b from-[#26040a] via-[#180206] to-[#0e0103] border-r border-amber-400/60 -translate-x-full flex flex-col shadow-[12px_0_40px_rgba(0,0,0,0.9)]">
-    <div class="p-4 border-b border-amber-400/25 flex items-center justify-between bg-[#2f050d]/90">
+  <aside id="sidebarDrawer" class="fixed top-0 left-0 bottom-0 z-50 w-72 max-w-[84vw] bg-gradient-to-b from-[#0b203a] via-[#061324] to-[#030912] border-r border-sky-400/45 -translate-x-full flex flex-col shadow-[12px_0_40px_rgba(0,0,0,0.9)]">
+    <div class="p-4 border-b border-sky-400/25 flex items-center justify-between bg-[#0e2644]/90">
       <div class="flex items-center gap-2.5">
-        <!-- Custom Lantern SVG -->
-        <svg class="w-7 h-7 lantern-swing shrink-0" viewBox="0 0 32 32" fill="none">
-          <line x1="16" y1="1" x2="16" y2="5" stroke="#facc15" stroke-width="2"/>
-          <rect x="11" y="5" width="10" height="2.5" rx="1" fill="#facc15"/>
-          <ellipse cx="16" cy="15" rx="9" ry="8" fill="#dc2626" stroke="#facc15" stroke-width="1.6"/>
-          <ellipse cx="16" cy="15" rx="4.5" ry="8" stroke="#fde047" stroke-width="1.1" stroke-opacity="0.85"/>
-          <rect x="11" y="22.5" width="10" height="2.5" rx="1" fill="#facc15"/>
-          <line x1="16" y1="25" x2="16" y2="30" stroke="#facc15" stroke-width="2" stroke-linecap="round"/>
+        <!-- Chuông Giáng Sinh SVG -->
+        <svg class="w-7 h-7 bell-swing shrink-0" viewBox="0 0 32 32" fill="none">
+          <path d="M16 4c-4.5 0-8 3.5-8 8v5.5L5.5 21v1.5h21V21L24 17.5V12c0-4.5-3.5-8-8-8z" fill="#facc15" stroke="#fef08a" stroke-width="1.5"/>
+          <circle cx="16" cy="24.5" r="2.5" fill="#ea580c"/>
+          <path d="M12 5.5c1.2-1.5 2.6-2.2 4-2.2s2.8.7 4 2.2" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="16" cy="4.5" r="2" fill="#dc2626"/>
         </svg>
         <div>
-          <div class="text-sm font-black bg-gradient-to-r from-amber-200 to-amber-400 bg-clip-text text-transparent">BUFFLIKEFF.SITE</div>
-          <div class="text-[11px] text-amber-100/70">Xuân Bính Ngọ 2027</div>
+          <div class="text-sm font-black bg-gradient-to-r from-white via-sky-200 to-rose-300 bg-clip-text text-transparent">BUFFLIKEFF.SITE</div>
+          <div class="text-[11px] text-sky-200/75">Merry Christmas 2026</div>
         </div>
       </div>
-      <button type="button" onclick="toggleSidebar(false)" aria-label="Đóng menu" class="w-8 h-8 rounded-xl bg-red-950/90 border border-amber-400/45 text-amber-300 hover:border-amber-300 flex items-center justify-center cursor-pointer">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2.5">
+      <button type="button" onclick="toggleSidebar(false)" aria-label="Đóng menu" class="w-8 h-8 rounded-xl bg-slate-900/90 border border-sky-400/45 text-sky-300 hover:border-sky-300 flex items-center justify-center cursor-pointer">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.5">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
         </svg>
       </button>
@@ -359,13 +371,13 @@
     <div class="flex-1 overflow-y-auto px-3 py-3.5 space-y-4">
       <!-- TỔNG QUAN -->
       <div>
-        <div class="px-2 mb-1.5 text-[10px] font-extrabold uppercase tracking-widest text-amber-400/80">
+        <div class="px-2 mb-1.5 text-[10px] font-extrabold uppercase tracking-widest text-sky-300/80">
           TỔNG QUAN
         </div>
         <div class="space-y-1">
-          <button type="button" data-nav="home" onclick="switchTab('home')" class="side-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold bg-red-900/55 border border-amber-400 text-amber-200 cursor-pointer transition">
+          <button type="button" data-nav="home" onclick="switchTab('home')" class="side-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold bg-sky-900/55 border border-sky-400 text-sky-100 cursor-pointer transition">
             <span class="flex items-center gap-2.5">
-              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#facc15">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#38bdf8">
                 <path d="M12 3L3 10.5h2.5V20h5v-5.5h3V20h5v-9.5H21L12 3z"/>
               </svg>
               <span>Trang Chủ (Buff Like)</span>
@@ -374,30 +386,30 @@
         </div>
       </div>
 
-      <!-- SỰ KIỆN NĂM MỚI -->
+      <!-- SỰ KIỆN GIÁNG SINH -->
       <div>
-        <div class="px-2 mb-1.5 text-[10px] font-extrabold uppercase tracking-widest text-amber-400/80">
-          SỰ KIỆN NĂM MỚI
+        <div class="px-2 mb-1.5 text-[10px] font-extrabold uppercase tracking-widest text-sky-300/80">
+          SỰ KIỆN GIÁNG SINH
         </div>
         <div class="space-y-1">
-          <button type="button" data-nav="lixi" onclick="switchTab('lixi')" class="side-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-amber-100/85 hover:bg-red-950/80 border border-transparent cursor-pointer transition">
+          <button type="button" data-nav="lixi" onclick="switchTab('lixi')" class="side-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-sky-100/85 hover:bg-sky-950/80 border border-transparent cursor-pointer transition">
             <span class="flex items-center gap-2.5">
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none">
-                <rect x="4" y="2.5" width="16" height="19" rx="2.5" fill="#dc2626" stroke="#facc15" stroke-width="1.6"/>
-                <path d="M4 7.5L12 12L20 7.5" stroke="#fde047" stroke-width="1.5"/>
-                <circle cx="12" cy="12" r="2.6" fill="#facc15"/>
+                <rect x="3" y="8" width="18" height="13" rx="2" fill="#dc2626" stroke="#fde047" stroke-width="1.5"/>
+                <rect x="2" y="5" width="20" height="4" rx="1" fill="#ef4444" stroke="#fde047" stroke-width="1.3"/>
+                <rect x="10.5" y="5" width="3" height="16" fill="#facc15"/>
               </svg>
-              <span>Hái Lộc Đầu Năm</span>
+              <span>Mở Quà Ông Già Noel</span>
             </span>
-            <span class="px-1.5 py-0.5 rounded text-[9px] font-black bg-gradient-to-r from-rose-600 to-red-700 text-amber-200 border border-amber-400/60">HOT</span>
+            <span class="px-1.5 py-0.5 rounded text-[9px] font-black bg-gradient-to-r from-rose-600 to-red-700 text-amber-200 border border-amber-300/60">HOT</span>
           </button>
 
-          <button type="button" data-nav="quiz" onclick="switchTab('quiz')" class="side-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-amber-100/85 hover:bg-red-950/80 border border-transparent cursor-pointer transition">
+          <button type="button" data-nav="quiz" onclick="switchTab('quiz')" class="side-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-sky-100/85 hover:bg-sky-950/80 border border-transparent cursor-pointer transition">
             <span class="flex items-center gap-2.5">
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#facc15">
                 <path d="M12 2a7 7 0 00-4 12.74V17a1 1 0 001 1h6a1 1 0 001-1v-2.26A7 7 0 0012 2zm-2 18h4v1.5a.5.5 0 01-.5.5h-3a.5.5 0 01-.5-.5V20z"/>
               </svg>
-              <span>Đố 0 Vui</span>
+              <span>Đố Vui Giáng Sinh</span>
             </span>
           </button>
         </div>
@@ -405,11 +417,11 @@
 
       <!-- XU & NẠP GAME -->
       <div>
-        <div class="px-2 mb-1.5 text-[10px] font-extrabold uppercase tracking-widest text-amber-400/80">
+        <div class="px-2 mb-1.5 text-[10px] font-extrabold uppercase tracking-widest text-sky-300/80">
           XU &amp; NẠP GAME
         </div>
         <div class="space-y-1">
-          <button type="button" data-nav="topup-game" onclick="switchTab('topup-game')" class="side-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-amber-100/85 hover:bg-red-950/80 border border-transparent cursor-pointer transition">
+          <button type="button" data-nav="topup-game" onclick="switchTab('topup-game')" class="side-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-sky-100/85 hover:bg-sky-950/80 border border-transparent cursor-pointer transition">
             <span class="flex items-center gap-2.5">
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none">
                 <polygon points="12,2 21,9 12,22 3,9" fill="#38bdf8" stroke="#fef08a" stroke-width="1.4"/>
@@ -417,20 +429,20 @@
               </svg>
               <span>Nạp Game Topup</span>
             </span>
-            <span class="px-1.5 py-0.5 rounded text-[9px] font-black bg-emerald-400 text-red-950">7 LINK</span>
+            <span class="px-1.5 py-0.5 rounded text-[9px] font-black bg-emerald-400 text-slate-950">7 LINK</span>
           </button>
         </div>
       </div>
 
       <!-- TIỆN ÍCH & HỖ TRỢ -->
       <div>
-        <div class="px-2 mb-1.5 text-[10px] font-extrabold uppercase tracking-widest text-amber-400/80">
+        <div class="px-2 mb-1.5 text-[10px] font-extrabold uppercase tracking-widest text-sky-300/80">
           TIỆN ÍCH &amp; HỖ TRỢ
         </div>
         <div class="space-y-1">
-          <button type="button" data-nav="history" onclick="switchTab('history')" class="side-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-amber-100/85 hover:bg-red-950/80 border border-transparent cursor-pointer transition">
+          <button type="button" data-nav="history" onclick="switchTab('history')" class="side-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-sky-100/85 hover:bg-sky-950/80 border border-transparent cursor-pointer transition">
             <span class="flex items-center gap-2.5">
-              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2.2">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2">
                 <circle cx="12" cy="12" r="9"/>
                 <polyline points="12 7 12 12 15 15" stroke-linecap="round"/>
               </svg>
@@ -438,16 +450,16 @@
             </span>
           </button>
 
-          <button type="button" onclick="toggleSidebar(false); openModal('guideModal');" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-amber-100/85 hover:bg-red-950/80 border border-transparent cursor-pointer transition">
+          <button type="button" onclick="toggleSidebar(false); openModal('guideModal');" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-sky-100/85 hover:bg-sky-950/80 border border-transparent cursor-pointer transition">
             <span class="flex items-center gap-2.5">
-              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#facc15">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#38bdf8">
                 <path d="M4 5a2 2 0 012-2h12a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm6 4v6l5-3-5-3z"/>
               </svg>
               <span>Hướng Dẫn Vượt Link</span>
             </span>
           </button>
 
-          <a href="https://t.me/tlzproject" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-amber-200 hover:bg-red-950/80 transition">
+          <a href="https://t.me/tlzproject" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-sky-200 hover:bg-sky-950/80 transition">
             <span class="flex items-center gap-2.5">
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#38bdf8">
                 <path d="M21.5 3.5L2.5 10.8c-1.3.5-1.3 1.3-.2 1.6l4.9 1.5 11.3-7.1c.5-.3 1-.1.6.2l-9.2 8.3-.3 5c.5 0 .7-.2 1-.5l2.4-2.3 5 3.7c.9.5 1.6.2 1.8-.9l3.2-15.1c.3-1.3-.5-1.9-1.5-1.7z"/>
@@ -456,7 +468,7 @@
             </span>
           </a>
 
-          <a href="https://t.me/bufflie_ff" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-amber-100/85 hover:bg-red-950/80 transition">
+          <a href="https://t.me/bufflie_ff" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-sky-100/85 hover:bg-sky-950/80 transition">
             <span class="flex items-center gap-2.5">
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#facc15">
                 <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
@@ -465,7 +477,7 @@
             </span>
           </a>
 
-          <a href="https://vt.tiktok.com/ZS95bhVnerSAJ-eT52M/" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-amber-100/85 hover:bg-red-950/80 transition">
+          <a href="https://vt.tiktok.com/ZS95bhVnerSAJ-eT52M/" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-sky-100/85 hover:bg-sky-950/80 transition">
             <span class="flex items-center gap-2.5">
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#facc15">
                 <path d="M16.6 5.82A4.28 4.28 0 0115.54 3h-3.09v12.4a2.59 2.59 0 01-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 004.3 1.38V7.3s-1.88.09-3.24-1.48z"/>
@@ -477,50 +489,53 @@
       </div>
     </div>
 
-    <div class="p-3 border-t border-amber-400/20 flex items-center justify-center gap-2 text-[11px] font-bold text-amber-300/80 bg-[#0d0103]">
-      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="#facc15">
-        <path d="M12 2l2.4 5.2 5.6.8-4 4 1 5.6-5-2.7-5 2.7 1-5.6-4-4 5.6-.8L12 2z"/>
-      </svg>
-      <span>Vạn Sự Như Ý - Phát Tài 2027</span>
-      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="#facc15">
-        <path d="M12 2l2.4 5.2 5.6.8-4 4 1 5.6-5-2.7-5 2.7 1-5.6-4-4 5.6-.8L12 2z"/>
-      </svg>
+    <div class="p-3 border-t border-sky-400/20 flex items-center justify-center gap-2 text-[11px] font-bold text-sky-200/85 bg-[#030a14]">
+      <span>❄️ Merry Christmas &amp; Happy New Year ❄️</span>
     </div>
   </aside>
 
   <!-- ==================== KHUNG NỘI DUNG CHÍNH ==================== -->
   <main class="relative z-10 pt-20 pb-12 px-3.5 max-w-md mx-auto">
 
-    <!-- Banner chữ chạy Tết 2027 -->
-    <div class="mb-4 bg-gradient-to-r from-[#2c050c] via-[#450812] to-[#2c050c] border border-amber-400/65 rounded-2xl px-3 py-2 flex items-center gap-2.5 shadow-[0_6px_20px_rgba(0,0,0,0.45)]">
-      <span class="px-2.5 py-0.5 rounded-lg bg-gradient-to-r from-amber-300 to-amber-500 text-red-950 text-[10px] font-black shrink-0 flex items-center gap-1 shadow-sm">
-        <svg class="w-3 h-3" viewBox="0 0 24 24" fill="#450a0a">
-          <path d="M12 2l2.4 5.2 5.6.8-4 4 1 5.6-5-2.7-5 2.7 1-5.6-4-4 5.6-.8L12 2z"/>
-        </svg>
-        TẾT 2027
+    <!-- Dải đèn Giáng Sinh trang trí -->
+    <div class="flex items-center justify-around px-3 mb-2">
+      <span class="xmas-bulb w-2.5 h-3.5 rounded-full bg-rose-500 shadow-[0_0_10px_#f43f5e]"></span>
+      <span class="xmas-bulb w-2.5 h-3.5 rounded-full bg-amber-300 shadow-[0_0_10px_#fcd34d]"></span>
+      <span class="xmas-bulb w-2.5 h-3.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]"></span>
+      <span class="xmas-bulb w-2.5 h-3.5 rounded-full bg-sky-400 shadow-[0_0_10px_#38bdf8]"></span>
+      <span class="xmas-bulb w-2.5 h-3.5 rounded-full bg-rose-500 shadow-[0_0_10px_#f43f5e]"></span>
+      <span class="xmas-bulb w-2.5 h-3.5 rounded-full bg-amber-300 shadow-[0_0_10px_#fcd34d]"></span>
+      <span class="xmas-bulb w-2.5 h-3.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]"></span>
+      <span class="xmas-bulb w-2.5 h-3.5 rounded-full bg-sky-400 shadow-[0_0_10px_#38bdf8]"></span>
+    </div>
+
+    <!-- Banner chữ chạy Giáng Sinh -->
+    <div class="mb-4 bg-gradient-to-r from-[#0a2342] via-[#123866] to-[#0a2342] border border-sky-400/55 rounded-2xl px-3 py-2 flex items-center gap-2.5 shadow-[0_6px_20px_rgba(0,0,0,0.45)]">
+      <span class="px-2.5 py-0.5 rounded-lg bg-gradient-to-r from-rose-500 to-red-600 text-white text-[10px] font-black shrink-0 flex items-center gap-1 shadow-sm border border-amber-200/60">
+        🎄 NOEL 2026
       </span>
-      <marquee scrollamount="5" class="text-xs font-bold text-amber-100">
-        Chúc Mừng Năm Mới Xuân Bính Ngọ 2027 • Vượt 7 link tích Xu Nạp Game Topup, Hái Lộc Đầu Năm &amp; Đố Vui Free Fire mỗi ngày trên BUFFLIKEFF.SITE
+      <marquee scrollamount="5" class="text-xs font-bold text-sky-100">
+        Giáng Sinh An Lành • Vượt 7 link tích Xu Nạp Game Topup, Mở Quà Ông Già Noel &amp; Đố Vui Giáng Sinh mỗi ngày trên BUFFLIKEFF.SITE ❄️🎁
       </marquee>
     </div>
 
     <!-- ==================== 1. TAB TRANG CHỦ (BUFF LIKE) ==================== -->
     <section id="tab-home" class="tab-page active">
-      <div class="royal-card rounded-3xl p-4 sm:p-5 relative overflow-hidden">
-        <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-amber-400/15 to-transparent rounded-bl-full pointer-events-none"></div>
+      <div class="xmas-card rounded-3xl p-4 sm:p-5 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-sky-400/15 to-transparent rounded-bl-full pointer-events-none"></div>
 
-        <div class="flex items-center justify-between pb-3 mb-4 border-b border-amber-400/25">
+        <div class="flex items-center justify-between pb-3 mb-4 border-b border-sky-400/25">
           <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-xl bg-amber-400/15 border border-amber-400/50 flex items-center justify-center shrink-0">
+            <div class="w-9 h-9 rounded-xl bg-rose-500/20 border border-rose-400/60 flex items-center justify-center shrink-0">
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="#facc15">
                 <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>
               </svg>
             </div>
             <div>
-              <h1 class="text-sm font-black uppercase tracking-wide bg-gradient-to-r from-amber-200 to-amber-400 bg-clip-text text-transparent">
+              <h1 class="text-sm font-black uppercase tracking-wide bg-gradient-to-r from-white via-sky-200 to-rose-300 bg-clip-text text-transparent">
                 Buff Like Free Fire
               </h1>
-              <div class="text-[10px] text-amber-200/65 font-medium">Hệ thống tăng Like tốc độ cao</div>
+              <div class="text-[10px] text-sky-200/70 font-medium">Hệ thống tăng Like mùa Giáng Sinh ❄️</div>
             </div>
           </div>
           <span id="buffHeaderStatusTag" class="px-2.5 py-1 rounded-full text-[10px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/50 shadow-sm">
@@ -530,25 +545,25 @@
 
         <div class="space-y-3.5">
           <div>
-            <label for="uidInput" class="flex items-center gap-1.5 text-xs font-bold text-amber-200 mb-1.5">
-              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#facc15">
+            <label for="uidInput" class="flex items-center gap-1.5 text-xs font-bold text-sky-200 mb-1.5">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#38bdf8">
                 <path d="M12 12a5 5 0 100-10 5 5 0 000 10zm0 2c-4.42 0-8 2.24-8 5v2h16v-2c0-2.76-3.58-5-8-5z"/>
               </svg>
               <span>Nhập ID Game (UID) của bạn:</span>
             </label>
             <input type="text" id="uidInput" oninput="saveCurrentUid()" placeholder="Ví dụ: 2230853045"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-[#100204]/90 border border-amber-400/45 text-white text-sm font-semibold placeholder-red-200/35 focus:outline-none focus:border-amber-300 focus:ring-2 focus:ring-amber-400/20 transition">
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#040f1d]/90 border border-sky-400/45 text-white text-sm font-semibold placeholder-sky-200/35 focus:outline-none focus:border-sky-300 focus:ring-2 focus:ring-sky-400/20 transition">
           </div>
 
           <div class="grid grid-cols-2 gap-2.5">
-            <button type="button" onclick="goToGetKey()" class="py-2.5 px-3 rounded-xl bg-gradient-to-b from-amber-300 via-amber-400 to-amber-500 text-red-950 font-black text-xs shadow-md hover:brightness-105 active:scale-95 transition cursor-pointer flex items-center justify-center gap-1.5">
-              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#450a0a">
+            <button type="button" onclick="goToGetKey()" class="py-2.5 px-3 rounded-xl bg-gradient-to-b from-emerald-400 via-emerald-500 to-emerald-700 text-slate-950 font-black text-xs shadow-md hover:brightness-105 active:scale-95 transition cursor-pointer flex items-center justify-center gap-1.5 border border-emerald-200/60">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#022c22">
                 <path d="M12.65 10A5.99 5.99 0 007 6c-3.31 0-6 2.69-6 6s2.69 6 6 6a5.99 5.99 0 005.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/>
               </svg>
               <span>Lấy Key</span>
             </button>
 
-            <button type="button" onclick="openModal('guideModal')" class="py-2.5 px-3 rounded-xl bg-gradient-to-b from-red-700 to-red-950 border border-amber-400/65 text-amber-100 font-extrabold text-xs hover:brightness-110 active:scale-95 transition cursor-pointer flex items-center justify-center gap-1.5 shadow-md">
+            <button type="button" onclick="openModal('guideModal')" class="py-2.5 px-3 rounded-xl bg-gradient-to-b from-sky-700 to-slate-900 border border-sky-300/60 text-sky-100 font-extrabold text-xs hover:brightness-110 active:scale-95 transition cursor-pointer flex items-center justify-center gap-1.5 shadow-md">
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#facc15">
                 <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/>
               </svg>
@@ -557,81 +572,81 @@
           </div>
 
           <div>
-            <label for="keyInput" class="flex items-center gap-1.5 text-xs font-bold text-amber-200 mb-1.5">
-              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#facc15">
+            <label for="keyInput" class="flex items-center gap-1.5 text-xs font-bold text-sky-200 mb-1.5">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#38bdf8">
                 <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
               </svg>
               <span>Nhập Mã Key đã lấy:</span>
             </label>
             <input type="text" id="keyInput" placeholder="Dán mã Key vào đây..."
-              class="w-full px-3.5 py-2.5 rounded-xl bg-[#100204]/90 border border-amber-400/45 text-amber-300 font-bold text-sm placeholder-red-200/35 focus:outline-none focus:border-amber-300 focus:ring-2 focus:ring-amber-400/20 transition">
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#040f1d]/90 border border-sky-400/45 text-amber-300 font-bold text-sm placeholder-sky-200/35 focus:outline-none focus:border-sky-300 focus:ring-2 focus:ring-sky-400/20 transition">
           </div>
 
           <!-- Khung thanh tiến trình -->
-          <div id="buffProgressPanel" class="p-3 rounded-2xl bg-[#120205]/90 border border-amber-400/35 space-y-2">
+          <div id="buffProgressPanel" class="p-3 rounded-2xl bg-[#041020]/90 border border-sky-400/35 space-y-2">
             <div class="flex items-center justify-between text-[11px] font-extrabold">
-              <span id="buffProgressTitle" class="text-amber-300 flex items-center gap-1.5">
-                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#facc15">
+              <span id="buffProgressTitle" class="text-sky-200 flex items-center gap-1.5">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#38bdf8">
                   <path d="M6 2v6l4 4-4 4v6h12v-6l-4-4 4-4V2H6zm10 14.5V20H8v-3.5l4-4 4 4zm-4-5l-4-4V4h8v3.5l-4 4z"/>
                 </svg>
                 <span>Tiến Trình Buff Like (10s)</span>
               </span>
-              <span id="buffProgressPercent" class="px-2 py-0.5 rounded-md bg-red-950 border border-amber-400/40 text-amber-200 font-black">
+              <span id="buffProgressPercent" class="px-2 py-0.5 rounded-md bg-slate-900 border border-sky-400/40 text-sky-200 font-black">
                 0%
               </span>
             </div>
-            <div class="w-full h-3 rounded-full bg-[#090102] border border-amber-400/30 overflow-hidden p-0.5">
-              <div id="buffCountdownBar" class="h-full rounded-full bg-gradient-to-r from-amber-500 via-yellow-300 to-emerald-400 transition-all duration-150" style="width: 0%;"></div>
+            <div class="w-full h-3 rounded-full bg-[#02070f] border border-sky-400/30 overflow-hidden p-0.5">
+              <div id="buffCountdownBar" class="h-full rounded-full bg-gradient-to-r from-rose-500 via-amber-300 to-emerald-400 transition-all duration-150" style="width: 0%;"></div>
             </div>
-            <div id="buffProgressDetail" class="text-[11px] text-amber-100/75 font-medium">
+            <div id="buffProgressDetail" class="text-[11px] text-sky-100/75 font-medium">
               Nhập UID &amp; Mã Key rồi bấm Tiến Hành Buff Like.
             </div>
           </div>
 
           <button type="button" id="submitBuffBtn" onclick="startBuffCountdown()"
-            class="btn-gold-shimmer w-full py-3.5 px-4 rounded-xl text-red-950 font-black text-xs sm:text-sm tracking-wide uppercase active:scale-98 transition cursor-pointer flex items-center justify-center gap-2">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#450a0a">
+            class="btn-xmas-shimmer w-full py-3.5 px-4 rounded-xl text-white font-black text-xs sm:text-sm tracking-wide uppercase active:scale-98 transition cursor-pointer flex items-center justify-center gap-2">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#fde047">
               <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>
             </svg>
-            <span>TIẾN HÀNH BUFF LIKE ĐẦU NĂM</span>
+            <span>TIẾN HÀNH BUFF LIKE GIÁNG SINH</span>
           </button>
 
           <div id="homeStatusMsg" class="text-xs font-bold text-center min-h-[18px] break-words"></div>
         </div>
 
-        <!-- Thông báo & lưu ý năm mới -->
-        <div class="mt-4 p-3.5 rounded-2xl bg-[#120205]/90 border-l-4 border-amber-400 border border-amber-400/25 text-[11.5px] text-amber-100/90 space-y-1.5 leading-relaxed">
+        <!-- Thông báo & lưu ý Giáng Sinh -->
+        <div class="mt-4 p-3.5 rounded-2xl bg-[#041020]/90 border-l-4 border-rose-500 border border-sky-400/25 text-[11.5px] text-sky-100/90 space-y-1.5 leading-relaxed">
           <div class="font-extrabold text-amber-300 text-xs flex items-center gap-1.5">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#facc15">
               <path d="M12 2L1 21h22L12 2zm1 16h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
             </svg>
-            <span>THÔNG BÁO &amp; LƯU Ý NĂM MỚI:</span>
+            <span>THÔNG BÁO &amp; LƯU Ý MÙA NOEL:</span>
           </div>
           <p>• Thời gian hoạt động: <b>09:00 - 23:00</b>.</p>
           <p>• Mỗi ngày buff tối đa <b>200 like / UID</b>.</p>
           <p>• Buff bên khác rồi buff thêm bên đây không được cộng thêm.</p>
           <p>• Không fake VPN để vượt link, vi phạm sẽ bị hạn chế.</p>
 
-          <div class="pt-2.5 mt-2.5 border-t border-amber-400/20 space-y-2">
-            <div class="font-extrabold text-amber-300 flex items-center gap-1.5">
-              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#facc15">
+          <div class="pt-2.5 mt-2.5 border-t border-sky-400/20 space-y-2">
+            <div class="font-extrabold text-sky-300 flex items-center gap-1.5">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#38bdf8">
                 <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
               </svg>
               <span>Support &amp; Cộng Đồng:</span>
             </div>
-            <a href="https://t.me/tlzproject" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-red-800 to-red-950 border border-amber-400/55 font-extrabold text-amber-200 hover:brightness-110 flex items-center justify-center gap-2 transition">
+            <a href="https://t.me/tlzproject" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-sky-800 to-slate-900 border border-sky-400/55 font-extrabold text-sky-100 hover:brightness-110 flex items-center justify-center gap-2 transition">
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#38bdf8">
                 <path d="M21.5 3.5L2.5 10.8c-1.3.5-1.3 1.3-.2 1.6l4.9 1.5 11.3-7.1c.5-.3 1-.1.6.2l-9.2 8.3-.3 5c.5 0 .7-.2 1-.5l2.4-2.3 5 3.7c.9.5 1.6.2 1.8-.9l3.2-15.1c.3-1.3-.5-1.9-1.5-1.7z"/>
               </svg>
               <span>Telegram: @tlzproject</span>
             </a>
-            <a href="https://t.me/bufflike_ff" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-xl bg-red-950/75 border border-amber-400/35 font-bold text-amber-100 hover:bg-red-900/80 flex items-center justify-center gap-2 transition">
+            <a href="https://t.me/bufflike_ff" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-xl bg-slate-900/75 border border-sky-400/35 font-bold text-sky-100 hover:bg-slate-800/80 flex items-center justify-center gap-2 transition">
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#facc15">
                 <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
               </svg>
               <span>Bot Telegram: @bufflike_ff</span>
             </a>
-            <a href="https://vt.tiktok.com/ZS95pff1pVaPM-xnGtU/" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-xl bg-red-950/75 border border-amber-400/35 font-bold text-amber-100 hover:bg-red-900/80 flex items-center justify-center gap-2 transition">
+            <a href="https://vt.tiktok.com/ZS95pff1pVaPM-xnGtU/" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-xl bg-slate-900/75 border border-sky-400/35 font-bold text-sky-100 hover:bg-slate-800/80 flex items-center justify-center gap-2 transition">
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#facc15">
                 <path d="M16.6 5.82A4.28 4.28 0 0115.54 3h-3.09v12.4a2.59 2.59 0 01-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 004.3 1.38V7.3s-1.88.09-3.24-1.48z"/>
               </svg>
@@ -644,19 +659,19 @@
 
     <!-- ==================== 2. TAB NẠP GAME TOPUP ==================== -->
     <section id="tab-topup-game" class="tab-page">
-      <div class="royal-card rounded-3xl p-4 sm:p-5 space-y-4">
-        <div class="flex items-center justify-between pb-3 border-b border-amber-400/25">
+      <div class="xmas-card rounded-3xl p-4 sm:p-5 space-y-4">
+        <div class="flex items-center justify-between pb-3 border-b border-sky-400/25">
           <div>
-            <div class="text-[10.5px] text-amber-200/70">Xu &amp; Nạp Game / Nạp Game Topup</div>
+            <div class="text-[10.5px] text-sky-200/70">Xu &amp; Nạp Game / Nạp Game Topup</div>
             <div class="flex items-center gap-2 mt-0.5">
-              <h2 class="text-base font-black bg-gradient-to-r from-amber-200 to-amber-400 bg-clip-text text-transparent">Nạp Game Topup</h2>
-              <span class="px-2 py-0.5 rounded-full bg-red-950 border border-amber-400/45 text-[10px] font-bold text-amber-200">
+              <h2 class="text-base font-black bg-gradient-to-r from-white via-sky-200 to-rose-300 bg-clip-text text-transparent">Nạp Game Topup</h2>
+              <span class="px-2 py-0.5 rounded-full bg-slate-900 border border-sky-400/45 text-[10px] font-bold text-sky-200">
                 7 link / ngày
               </span>
             </div>
           </div>
-          <button type="button" onclick="refreshTopupSection()" class="px-3 py-1.5 rounded-xl bg-red-950/90 border border-amber-400/50 text-amber-200 text-[11px] font-bold flex items-center gap-1.5 hover:border-amber-300 cursor-pointer transition">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2.3">
+          <button type="button" onclick="refreshTopupSection()" class="px-3 py-1.5 rounded-xl bg-slate-900/90 border border-sky-400/50 text-sky-200 text-[11px] font-bold flex items-center gap-1.5 hover:border-sky-300 cursor-pointer transition">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.3">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.6 15A8 8 0 0019 13M18.4 9A8 8 0 005 11"/>
             </svg>
             <span>Làm mới</span>
@@ -664,16 +679,16 @@
         </div>
 
         <!-- Khung Vượt Link Tích Xu Nạp Game -->
-        <div class="p-3.5 rounded-2xl bg-gradient-to-b from-[#2f060e] to-[#120205] border border-amber-400/65 space-y-3 shadow-inner">
+        <div class="p-3.5 rounded-2xl bg-gradient-to-b from-[#0d2747] to-[#051224] border border-sky-400/55 space-y-3 shadow-inner">
           <div class="flex items-center justify-between text-xs font-extrabold">
-            <span class="text-amber-200 flex items-center gap-1.5">
-              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2.2">
+            <span class="text-sky-200 flex items-center gap-1.5">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
               </svg>
               <span>Vượt Link Tích Xu Nạp Game</span>
             </span>
-            <span class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-300 to-amber-500 text-red-950 font-black flex items-center gap-1 shadow-sm">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="#450a0a">
+            <span class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-300 to-amber-500 text-slate-950 font-black flex items-center gap-1 shadow-sm">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="#0f172a">
                 <circle cx="12" cy="12" r="9"/>
               </svg>
               <span id="topupGameXuBalance">0</span> Xu
@@ -681,35 +696,35 @@
           </div>
 
           <div class="flex items-center justify-between text-xs font-bold">
-            <span class="text-amber-100/85">Tiến độ hôm nay:</span>
+            <span class="text-sky-100/85">Tiến độ hôm nay:</span>
             <span id="topupProgressText" class="text-amber-300 font-black">Đã vượt: 0 / 7 link</span>
           </div>
 
-          <div class="w-full h-3 rounded-full bg-[#0a0102] border border-amber-400/40 overflow-hidden p-0.5">
-            <div id="topupProgressBar" class="h-full rounded-full bg-gradient-to-r from-amber-500 via-yellow-300 to-emerald-400 transition-all duration-300" style="width: 0%;"></div>
+          <div class="w-full h-3 rounded-full bg-[#030b16] border border-sky-400/40 overflow-hidden p-0.5">
+            <div id="topupProgressBar" class="h-full rounded-full bg-gradient-to-r from-rose-500 via-amber-300 to-emerald-400 transition-all duration-300" style="width: 0%;"></div>
           </div>
 
-          <div class="p-2.5 rounded-xl bg-[#100204]/90 border border-amber-400/30 flex items-center justify-between text-xs">
+          <div class="p-2.5 rounded-xl bg-[#041020]/90 border border-sky-400/30 flex items-center justify-between text-xs">
             <div>
-              <div class="text-amber-200/70 text-[10.5px]">Chặng kế tiếp</div>
+              <div class="text-sky-200/70 text-[10.5px]">Chặng kế tiếp</div>
               <div id="topupCurrentStepLabel" class="font-extrabold text-amber-300">Link số 1 / 7</div>
             </div>
             <div class="text-right">
-              <div class="text-amber-200/70 text-[10.5px]">Thưởng lượt này</div>
+              <div class="text-sky-200/70 text-[10.5px]">Thưởng lượt này</div>
               <div id="topupStepRewardLabel" class="font-black text-emerald-400">+100 Xu</div>
             </div>
           </div>
 
-          <button type="button" id="topupSingleActionBtn" onclick="handleTopupSingleAction()" class="btn-gold-shimmer w-full py-3 px-4 rounded-xl text-red-950 font-black text-xs sm:text-sm uppercase tracking-wide active:scale-98 transition cursor-pointer flex items-center justify-center gap-2">
+          <button type="button" id="topupSingleActionBtn" onclick="handleTopupSingleAction()" class="btn-xmas-shimmer w-full py-3 px-4 rounded-xl text-white font-black text-xs sm:text-sm uppercase tracking-wide active:scale-98 transition cursor-pointer flex items-center justify-center gap-2">
             VƯỢT LINK TIẾP THEO (1/7)
           </button>
 
-          <div id="topupStepHint" class="text-[11px] text-center text-amber-100/75">
+          <div id="topupStepHint" class="text-[11px] text-center text-sky-100/75">
             Vượt xong trên trang rút gọn sẽ tự đá về trang và cộng Xu.
           </div>
 
           <!-- Quy định vượt link -->
-          <div class="pt-2.5 border-t border-amber-400/20 text-[10.5px] text-amber-100/80 space-y-1 leading-relaxed">
+          <div class="pt-2.5 border-t border-sky-400/20 text-[10.5px] text-sky-100/80 space-y-1 leading-relaxed">
             <div class="font-extrabold text-amber-300 text-[11px] flex items-center gap-1.5">
               <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="#facc15">
                 <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/>
@@ -724,8 +739,8 @@
         </div>
 
         <!-- Khối Tạo Đơn Nạp Game -->
-        <div class="p-3.5 rounded-2xl bg-[#140206]/95 border border-amber-400/45 space-y-3.5">
-          <div class="flex items-center gap-2 text-xs font-extrabold text-amber-300 pb-2 border-b border-amber-400/20">
+        <div class="p-3.5 rounded-2xl bg-[#051326]/95 border border-sky-400/45 space-y-3.5">
+          <div class="flex items-center gap-2 text-xs font-extrabold text-sky-200 pb-2 border-b border-sky-400/20">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none">
               <polygon points="12,2 21,9 12,22 3,9" fill="#38bdf8" stroke="#fef08a" stroke-width="1.4"/>
             </svg>
@@ -733,15 +748,15 @@
           </div>
 
           <div>
-            <label class="block text-[11.5px] font-bold text-amber-200 mb-1.5">Game / Dịch vụ</label>
-            <div class="p-2.5 rounded-xl bg-[#24060c] border border-amber-400/50 flex items-center justify-between gap-2">
+            <label class="block text-[11.5px] font-bold text-sky-200 mb-1.5">Game / Dịch vụ</label>
+            <div class="p-2.5 rounded-xl bg-[#0a213d] border border-sky-400/50 flex items-center justify-between gap-2">
               <div class="flex items-center gap-2.5 min-w-0">
-                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-300 via-amber-500 to-red-700 text-red-950 font-black text-xs flex items-center justify-center shrink-0 shadow">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-rose-500 via-red-600 to-emerald-600 text-white font-black text-xs flex items-center justify-center shrink-0 shadow">
                   FF
                 </div>
                 <div class="truncate text-xs">
                   <span class="font-extrabold text-amber-400">#8927</span>
-                  <span class="font-bold text-amber-100 ml-1">Kim cương FF (Done liền)</span>
+                  <span class="font-bold text-sky-100 ml-1">Kim cương FF (Done liền)</span>
                 </div>
               </div>
               <span id="topupServiceRate" class="text-xs font-black text-emerald-400 shrink-0">5.000 Xu</span>
@@ -749,34 +764,34 @@
           </div>
 
           <div>
-            <label class="block text-[11.5px] font-bold text-amber-200 mb-1.5">Chọn Gói Nạp</label>
+            <label class="block text-[11.5px] font-bold text-sky-200 mb-1.5">Chọn Gói Nạp</label>
             <div id="topupPackageGrid" class="grid grid-cols-2 gap-2"></div>
           </div>
 
           <div>
-            <label for="topupGameIdInput" class="flex items-center gap-1.5 text-[11.5px] font-bold text-amber-200 mb-1.5">
-              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="#facc15">
+            <label for="topupGameIdInput" class="flex items-center gap-1.5 text-[11.5px] font-bold text-sky-200 mb-1.5">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="#38bdf8">
                 <path d="M12 12a5 5 0 100-10 5 5 0 000 10zm0 2c-4.42 0-8 2.24-8 5v2h16v-2c0-2.76-3.58-5-8-5z"/>
               </svg>
               <span>game_id (UID Free Fire)</span>
             </label>
             <input type="text" id="topupGameIdInput" placeholder="Nhập game_id"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-[#0e0204] border border-amber-400/45 text-white text-sm placeholder-red-200/35 focus:outline-none focus:border-amber-300">
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#040e1c] border border-sky-400/45 text-white text-sm placeholder-sky-200/35 focus:outline-none focus:border-sky-300">
           </div>
 
-          <div class="p-2.5 rounded-xl bg-[#0e0204] border border-amber-400/30 text-xs space-y-1">
+          <div class="p-2.5 rounded-xl bg-[#040e1c] border border-sky-400/30 text-xs space-y-1">
             <div class="flex justify-between">
-              <span class="text-amber-100/75">Gói nạp đã chọn:</span>
+              <span class="text-sky-100/75">Gói nạp đã chọn:</span>
               <span id="topupSummaryPkg" class="font-extrabold text-amber-300">25 kim cương</span>
             </div>
             <div class="flex justify-between">
-              <span class="text-amber-100/75">Chi phí Xu quy đổi:</span>
+              <span class="text-sky-100/75">Chi phí Xu quy đổi:</span>
               <span id="topupSummaryCost" class="font-black text-emerald-400">5.000 Xu</span>
             </div>
           </div>
 
-          <button type="button" onclick="submitTopupGameOrder()" class="btn-gold-shimmer w-full py-3 px-4 rounded-xl text-red-950 font-black text-xs sm:text-sm uppercase active:scale-98 transition cursor-pointer flex items-center justify-center gap-2">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#450a0a">
+          <button type="button" onclick="submitTopupGameOrder()" class="btn-xmas-shimmer w-full py-3 px-4 rounded-xl text-white font-black text-xs sm:text-sm uppercase active:scale-98 transition cursor-pointer flex items-center justify-center gap-2">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#fde047">
               <polygon points="12,2 21,9 12,22 3,9"/>
             </svg>
             <span>Tạo Đơn Nạp Ngay</span>
@@ -786,69 +801,69 @@
         <!-- Lịch sử đơn nạp game -->
         <div class="pt-1">
           <div class="flex items-center justify-between mb-2">
-            <h3 class="text-xs font-extrabold uppercase tracking-wide text-amber-300 flex items-center gap-1.5">
-              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2.2">
+            <h3 class="text-xs font-extrabold uppercase tracking-wide text-sky-300 flex items-center gap-1.5">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
               </svg>
               <span>Lịch Sử Đơn Nạp Game</span>
             </h3>
-            <span class="text-[10.5px] text-amber-200/70">Lưu cục bộ</span>
+            <span class="text-[10.5px] text-sky-200/70">Lưu cục bộ</span>
           </div>
           <div id="topupHistoryBox" class="space-y-2 max-h-60 overflow-y-auto"></div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 3. TAB HÁI LỘC ĐẦU NĂM ==================== -->
+    <!-- ==================== 3. TAB MỞ QUÀ ÔNG GIÀ NOEL ==================== -->
     <section id="tab-lixi" class="tab-page">
-      <div class="royal-card rounded-3xl p-4 sm:p-5 space-y-4">
+      <div class="xmas-card rounded-3xl p-4 sm:p-5 space-y-4">
         <div>
           <div class="flex items-center justify-between gap-2 mb-1.5">
             <div class="flex items-center gap-2">
               <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none">
-                <rect x="4" y="2.5" width="16" height="19" rx="2.5" fill="#dc2626" stroke="#facc15" stroke-width="1.6"/>
-                <path d="M4 7.5L12 12L20 7.5" stroke="#fde047" stroke-width="1.5"/>
-                <circle cx="12" cy="12" r="2.6" fill="#facc15"/>
+                <rect x="3" y="8" width="18" height="13" rx="2" fill="#dc2626" stroke="#fde047" stroke-width="1.5"/>
+                <rect x="2" y="5" width="20" height="4" rx="1" fill="#ef4444" stroke="#fde047" stroke-width="1.3"/>
+                <rect x="10.5" y="5" width="3" height="16" fill="#facc15"/>
               </svg>
-              <h2 class="text-base font-black bg-gradient-to-r from-amber-200 to-amber-400 bg-clip-text text-transparent">HÁI LỘC ĐẦU NĂM</h2>
+              <h2 class="text-base font-black bg-gradient-to-r from-white via-sky-200 to-rose-300 bg-clip-text text-transparent">MỞ QUÀ GIÁNG SINH</h2>
             </div>
-            <span id="lixiXuBadge" class="px-2.5 py-1 rounded-full bg-gradient-to-r from-amber-300 to-amber-500 text-red-950 text-xs font-black shadow-sm flex items-center gap-1">
+            <span id="lixiXuBadge" class="px-2.5 py-1 rounded-full bg-gradient-to-r from-amber-300 to-amber-500 text-slate-950 text-xs font-black shadow-sm flex items-center gap-1">
               0 Xu
             </span>
           </div>
-          <p class="text-[11.5px] text-amber-100/80 leading-relaxed">
-            Mỗi ngày có <b>1 lượt mở miễn phí</b>. Khi chạm mở 1 bao lì xì, hệ thống sẽ cộng Xu và lật mở <b>tất cả 6 ô</b> để bạn xem các ô còn lại chứa gì!
+          <p class="text-[11.5px] text-sky-100/80 leading-relaxed">
+            Mỗi ngày có <b>1 lượt mở quà miễn phí</b> từ Ông Già Noel. Khi chạm mở 1 hộp quà, hệ thống sẽ cộng Xu và mở tung <b>tất cả 6 hộp</b> để bạn xem phần thưởng bên trong!
           </p>
         </div>
 
-        <div class="p-2.5 rounded-xl bg-red-950/75 border border-amber-400/40 flex items-center justify-between gap-2 text-xs font-bold text-amber-200">
+        <div class="p-2.5 rounded-xl bg-slate-900/75 border border-sky-400/40 flex items-center justify-between gap-2 text-xs font-bold text-sky-200">
           <span id="lixiTurnsLabel" class="flex items-center gap-1.5">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#facc15">
               <path d="M20 7h-2.18A3 3 0 0015 3a3 3 0 00-3 2.09A3 3 0 009 3a3 3 0 00-2.82 4H4a2 2 0 00-2 2v3h9V7h2v5h9V9a2 2 0 00-2-2zM4 14v5a2 2 0 002 2h5v-7H4zm9 0v7h5a2 2 0 002-2v-5h-7z"/>
             </svg>
-            <span>Lượt mở hôm nay: 1</span>
+            <span>Lượt mở quà hôm nay: 1</span>
           </span>
-          <span class="text-[10.5px] text-amber-300/85">1 KC (90%) • 2 KC (5%) • 3 KC (5%)</span>
+          <span class="text-[10.5px] text-amber-300/90">1 KC (90%) • 2 KC (5%) • 3 KC (5%)</span>
         </div>
 
-        <!-- Lưới 6 bao lì xì -->
+        <!-- Lưới 6 hộp quà Giáng Sinh -->
         <div id="lixiGrid" class="grid grid-cols-3 gap-2.5"></div>
 
         <!-- Tổng kết lần mở gần nhất -->
-        <div id="lixiSummaryBox" class="hidden p-3 rounded-xl bg-[#140306] border border-amber-400/60 text-xs text-amber-100 leading-relaxed"></div>
+        <div id="lixiSummaryBox" class="hidden p-3 rounded-xl bg-[#051326] border border-sky-400/60 text-xs text-sky-100 leading-relaxed"></div>
 
         <!-- 3 nhiệm vụ vượt link -->
-        <div class="pt-3 border-t border-amber-400/25">
+        <div class="pt-3 border-t border-sky-400/25">
           <div class="flex items-center justify-between mb-1.5">
-            <h3 class="text-xs font-extrabold uppercase tracking-wide text-amber-300 flex items-center gap-1.5">
-              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2.2">
+            <h3 class="text-xs font-extrabold uppercase tracking-wide text-sky-300 flex items-center gap-1.5">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
               </svg>
               <span>3 Nhiệm Vụ Vượt Link Nhận Thêm Lượt</span>
             </h3>
-            <span class="text-[10px] font-bold text-amber-200/75">Theo ngày</span>
+            <span class="text-[10px] font-bold text-sky-200/75">Theo ngày</span>
           </div>
-          <p class="text-[11px] text-amber-100/75 mb-2.5">
+          <p class="text-[11px] text-sky-100/75 mb-2.5">
             Bấm vượt link rút gọn rồi quay lại trang và nhấn <b>Nhận +1 Lượt</b>.
           </p>
           <div id="lixiTaskList" class="space-y-2"></div>
@@ -856,38 +871,38 @@
       </div>
     </section>
 
-    <!-- ==================== 5. TAB ĐỐ VUI FREE FIRE ==================== -->
+    <!-- ==================== 5. TAB ĐỐ VUI GIÁNG SINH ==================== -->
     <section id="tab-quiz" class="tab-page">
-      <div class="royal-card rounded-3xl p-4 sm:p-5 space-y-3.5">
-        <div class="flex items-center justify-between pb-2.5 border-b border-amber-400/25">
+      <div class="xmas-card rounded-3xl p-4 sm:p-5 space-y-3.5">
+        <div class="flex items-center justify-between pb-2.5 border-b border-sky-400/25">
           <div class="flex items-center gap-2">
             <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="#facc15">
               <path d="M12 2a7 7 0 00-4 12.74V17a1 1 0 001 1h6a1 1 0 001-1v-2.26A7 7 0 0012 2zm-2 18h4v1.5a.5.5 0 01-.5.5h-3a.5.5 0 01-.5-.5V20z"/>
             </svg>
-            <h2 class="text-sm font-black bg-gradient-to-r from-amber-200 to-amber-400 bg-clip-text text-transparent">ĐỐ VUI FREE FIRE &amp; TẾT</h2>
+            <h2 class="text-sm font-black bg-gradient-to-r from-white via-sky-200 to-rose-300 bg-clip-text text-transparent">ĐỐ VUI FREE FIRE &amp; GIÁNG SINH</h2>
           </div>
-          <span id="quizProgressBadge" class="px-2.5 py-0.5 rounded-lg bg-red-950 border border-amber-400/50 text-[11px] font-bold text-amber-300">
+          <span id="quizProgressBadge" class="px-2.5 py-0.5 rounded-lg bg-slate-900 border border-sky-400/50 text-[11px] font-bold text-sky-300">
             Câu 1/3
           </span>
         </div>
 
-        <div class="p-2.5 rounded-xl bg-red-950/60 border border-amber-400/35 text-[11px] text-amber-200 font-semibold flex items-center gap-2">
+        <div class="p-2.5 rounded-xl bg-slate-900/60 border border-sky-400/35 text-[11px] text-sky-200 font-semibold flex items-center gap-2">
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#facc15">
             <path d="M20 7h-2.18A3 3 0 0015 3a3 3 0 00-3 2.09A3 3 0 009 3a3 3 0 00-2.82 4H4a2 2 0 00-2 2v3h9V7h2v5h9V9a2 2 0 00-2-2zM4 14v5a2 2 0 002 2h5v-7H4zm9 0v7h5a2 2 0 002-2v-5h-7z"/>
           </svg>
           <span>Trả lời đúng câu hỏi Đố Vui sẽ được cộng <b>+50 Xu</b> (1 lần / ngày).</span>
         </div>
 
-        <div id="quizQuestionBox" class="p-3.5 rounded-xl bg-[#120205] border border-amber-400/35 text-xs sm:text-sm font-bold text-amber-100 leading-relaxed">
+        <div id="quizQuestionBox" class="p-3.5 rounded-xl bg-[#041020] border border-sky-400/35 text-xs sm:text-sm font-bold text-sky-100 leading-relaxed">
         </div>
 
         <div id="quizOptionsBox" class="space-y-2"></div>
 
         <div id="quizFeedbackBox" class="hidden p-3 rounded-xl text-xs font-bold text-center"></div>
 
-        <button type="button" id="quizNextBtn" onclick="nextQuiz()" class="hidden btn-gold-shimmer w-full py-2.5 px-3 rounded-xl text-red-950 font-black text-xs uppercase cursor-pointer flex items-center justify-center gap-1.5">
+        <button type="button" id="quizNextBtn" onclick="nextQuiz()" class="hidden btn-xmas-shimmer w-full py-2.5 px-3 rounded-xl text-white font-black text-xs uppercase cursor-pointer flex items-center justify-center gap-1.5">
           <span>Câu hỏi tiếp theo</span>
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#450a0a">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#ffffff">
             <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
           </svg>
         </button>
@@ -896,19 +911,19 @@
 
     <!-- ==================== 7. TAB LỊCH SỬ BUFF ==================== -->
     <section id="tab-history" class="tab-page">
-      <div class="royal-card rounded-3xl p-4 sm:p-5 space-y-3.5">
-        <div class="flex items-center justify-between pb-2.5 border-b border-amber-400/25">
+      <div class="xmas-card rounded-3xl p-4 sm:p-5 space-y-3.5">
+        <div class="flex items-center justify-between pb-2.5 border-b border-sky-400/25">
           <div>
-            <h2 class="text-sm font-black bg-gradient-to-r from-amber-200 to-amber-400 bg-clip-text text-transparent flex items-center gap-1.5">
-              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2.2">
+            <h2 class="text-sm font-black bg-gradient-to-r from-white via-sky-200 to-rose-300 bg-clip-text text-transparent flex items-center gap-1.5">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2">
                 <circle cx="12" cy="12" r="9"/>
                 <polyline points="12 7 12 12 15 15" stroke-linecap="round"/>
               </svg>
               <span>LỊCH SỬ BUFF CỦA BẠN</span>
             </h2>
-            <p class="text-[11px] text-amber-100/75 mt-0.5">Lưu cục bộ trên trình duyệt này</p>
+            <p class="text-[11px] text-sky-100/75 mt-0.5">Lưu cục bộ trên trình duyệt này</p>
           </div>
-          <button type="button" onclick="clearBuffHistory()" class="px-2.5 py-1.5 rounded-xl bg-red-950 border border-amber-400/45 text-[11px] font-bold text-amber-200 hover:bg-red-900 cursor-pointer transition flex items-center gap-1">
+          <button type="button" onclick="clearBuffHistory()" class="px-2.5 py-1.5 rounded-xl bg-slate-900 border border-sky-400/45 text-[11px] font-bold text-sky-200 hover:bg-slate-800 cursor-pointer transition flex items-center gap-1">
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="#fca5a5" stroke-width="2.2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
             </svg>
@@ -925,44 +940,44 @@
   <div id="appPopup" class="pop-overlay fixed inset-0 z-[130] hidden items-center justify-center p-4" onclick="handlePopupBackdrop(event)">
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
       <defs>
-        <linearGradient id="popGold" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#fef08a"/>
-          <stop offset="100%" stop-color="#f59e0b"/>
+        <linearGradient id="popXmasGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#e0f2fe"/>
+          <stop offset="100%" stop-color="#38bdf8"/>
         </linearGradient>
       </defs>
     </svg>
-    <div id="appPopupCard" class="pop-card royal-card relative overflow-hidden rounded-[28px] max-w-xs w-full px-5 pt-6 pb-5 text-center space-y-4 shadow-2xl">
+    <div id="appPopupCard" class="pop-card xmas-card relative overflow-hidden rounded-[28px] max-w-xs w-full px-5 pt-6 pb-5 text-center space-y-4 shadow-2xl">
       <div class="pop-glow"></div>
-      <div class="relative text-[9.5px] font-extrabold tracking-[0.22em] text-amber-300/70 uppercase">BUFFLIKEFF.SITE &bull; Xuân Bính Ngọ 2027</div>
+      <div class="relative text-[9.5px] font-extrabold tracking-[0.22em] text-sky-300/75 uppercase">BUFFLIKEFF.SITE &bull; Merry Christmas ❄️</div>
       <div id="appPopupIcon" class="relative mx-auto w-20 h-20 flex items-center justify-center"></div>
       <div id="appPopupTitle" class="relative text-base font-black uppercase tracking-wide bg-gradient-to-r bg-clip-text text-transparent"></div>
-      <div id="appPopupMessage" class="relative text-xs text-amber-100/90 leading-relaxed break-words p-3.5 rounded-2xl bg-black/35 border border-amber-400/20"></div>
+      <div id="appPopupMessage" class="relative text-xs text-sky-100/90 leading-relaxed break-words p-3.5 rounded-2xl bg-black/35 border border-sky-400/20"></div>
       <div id="appPopupBar" class="relative pop-bar"><span></span></div>
-      <button type="button" id="appPopupBtn" onclick="hideAppPopup()" class="relative btn-gold-shimmer w-full py-2.5 rounded-xl text-red-950 font-black text-xs uppercase tracking-wide cursor-pointer active:scale-95 transition">Đóng</button>
+      <button type="button" id="appPopupBtn" onclick="hideAppPopup()" class="relative btn-xmas-shimmer w-full py-2.5 rounded-xl text-white font-black text-xs uppercase tracking-wide cursor-pointer active:scale-95 transition">Đóng</button>
     </div>
   </div>
 
   <!-- ==================== MODAL THÔNG BÁO ==================== -->
   <div id="noticeModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-xs items-center justify-center p-4">
-    <div class="royal-card rounded-3xl max-w-sm w-full p-5 space-y-3.5 shadow-2xl">
-      <div class="flex items-center justify-between pb-2.5 border-b border-amber-400/25">
-        <span class="text-sm font-black text-amber-300 flex items-center gap-2">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2.2">
-            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" fill="#facc15" fill-opacity="0.25"/>
+    <div class="xmas-card rounded-3xl max-w-sm w-full p-5 space-y-3.5 shadow-2xl">
+      <div class="flex items-center justify-between pb-2.5 border-b border-sky-400/25">
+        <span class="text-sm font-black text-sky-200 flex items-center gap-2">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" fill="#38bdf8" fill-opacity="0.25"/>
             <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
           </svg>
-          <span>THÔNG BÁO TẾT 2027</span>
+          <span>THÔNG BÁO GIÁNG SINH 🎄</span>
         </span>
-        <button type="button" onclick="closeModal('noticeModal')" aria-label="Đóng thông báo" class="text-amber-300 hover:text-white text-xl font-bold leading-none cursor-pointer">&times;</button>
+        <button type="button" onclick="closeModal('noticeModal')" aria-label="Đóng thông báo" class="text-sky-300 hover:text-white text-xl font-bold leading-none cursor-pointer">&times;</button>
       </div>
-      <div class="text-xs text-amber-100/90 space-y-2 leading-relaxed">
-        <p>• Chào mừng Xuân Bính Ngọ 2027 trên <b>BUFFLIKEFF.SITE</b>.</p>
+      <div class="text-xs text-sky-100/90 space-y-2 leading-relaxed">
+        <p>• Chào mừng mùa Giáng Sinh An Lành trên <b>BUFFLIKEFF.SITE</b>.</p>
         <p>• Mỗi ngày có thể buff tối đa <b>200 like / UID</b>.</p>
         <p>• Vượt chuỗi <b>7 link rút gọn</b> trong mục <b>Nạp Game Topup</b> để tích Xu và tạo đơn nạp game.</p>
-        <p>• Mở <b>Hái Lộc Đầu Năm</b> (1 lượt miễn phí + 3 link nhận thêm lượt) và <b>Đố Vui Free Fire</b> mỗi ngày.</p>
+        <p>• Mở <b>Quà Giáng Sinh</b> (1 lượt miễn phí + 3 link nhận thêm lượt) và <b>Đố Vui Giáng Sinh</b> mỗi ngày.</p>
         <p>• Hỗ trợ nhanh qua Telegram <b>@tlzproject</b>.</p>
       </div>
-      <button type="button" onclick="closeModal('noticeModal')" class="btn-gold-shimmer w-full py-2.5 rounded-xl text-red-950 font-black text-xs uppercase cursor-pointer">
+      <button type="button" onclick="closeModal('noticeModal')" class="btn-xmas-shimmer w-full py-2.5 rounded-xl text-white font-black text-xs uppercase cursor-pointer">
         Đóng Thông Báo
       </button>
     </div>
@@ -970,26 +985,26 @@
 
   <!-- ==================== MODAL HƯỚNG DẪN ==================== -->
   <div id="guideModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-xs items-center justify-center p-4">
-    <div class="royal-card rounded-3xl max-w-sm w-full p-5 space-y-3.5 shadow-2xl">
-      <div class="flex items-center justify-between pb-2.5 border-b border-amber-400/25">
-        <span class="text-sm font-black text-amber-300 flex items-center gap-2">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#facc15">
+    <div class="xmas-card rounded-3xl max-w-sm w-full p-5 space-y-3.5 shadow-2xl">
+      <div class="flex items-center justify-between pb-2.5 border-b border-sky-400/25">
+        <span class="text-sm font-black text-sky-200 flex items-center gap-2">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#38bdf8">
             <path d="M4 5a2 2 0 012-2h12a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm6 4v6l5-3-5-3z"/>
           </svg>
           <span>Hướng Dẫn Vượt Link &amp; Buff Like</span>
         </span>
-        <button type="button" onclick="closeModal('guideModal')" aria-label="Đóng hướng dẫn" class="text-amber-300 hover:text-white text-xl font-bold leading-none cursor-pointer">&times;</button>
+        <button type="button" onclick="closeModal('guideModal')" aria-label="Đóng hướng dẫn" class="text-sky-300 hover:text-white text-xl font-bold leading-none cursor-pointer">&times;</button>
       </div>
-      <div class="text-xs text-amber-100/90 space-y-1.5 leading-relaxed">
+      <div class="text-xs text-sky-100/90 space-y-1.5 leading-relaxed">
         <p><b>Bước 1:</b> Nhập UID Free Fire tại Trang Chủ rồi bấm <b>Lấy Key</b>.</p>
         <p><b>Bước 2:</b> Hoàn tất vượt link rút gọn để nhận mã Key.</p>
         <p><b>Bước 3:</b> Dán mã Key rồi bấm <b>Tiến Hành Buff Like</b>.</p>
       </div>
-      <video id="guideVideo" controls class="w-full rounded-xl border border-amber-400/30 bg-black">
+      <video id="guideVideo" controls class="w-full rounded-xl border border-sky-400/30 bg-black">
         <source src="lv_0_20261020044711.mp4" type="video/mp4">
         Trình duyệt của bạn không hỗ trợ phát video.
       </video>
-      <button type="button" onclick="closeModal('guideModal')" class="btn-gold-shimmer w-full py-2.5 rounded-xl text-red-950 font-black text-xs uppercase cursor-pointer">
+      <button type="button" onclick="closeModal('guideModal')" class="btn-xmas-shimmer w-full py-2.5 rounded-xl text-white font-black text-xs uppercase cursor-pointer">
         Đã Hiểu
       </button>
     </div>
@@ -1001,10 +1016,10 @@
 
     // ==================== KHO CUSTOM SVG ICONS DÙNG TRONG JS ====================
     const SVG_ICONS = {
-      soundOn: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#facc15" fill-opacity="0.25"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`,
+      soundOn: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#38bdf8" fill-opacity="0.25"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`,
       soundOff: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#f87171" fill-opacity="0.2"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`,
       coinSmall: `<svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" fill="#facc15" stroke="#fef08a" stroke-width="1.4"/><rect x="10.2" y="10.2" width="3.6" height="3.6" rx="0.6" fill="#78350f"/></svg>`,
-      coinDark: `<svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" fill="#450a0a" stroke="#78350f" stroke-width="1.4"/><rect x="10.2" y="10.2" width="3.6" height="3.6" rx="0.6" fill="#facc15"/></svg>`,
+      coinDark: `<svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" fill="#0f172a" stroke="#334155" stroke-width="1.4"/><rect x="10.2" y="10.2" width="3.6" height="3.6" rx="0.6" fill="#facc15"/></svg>`,
       diamondSmall: `<svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="none"><polygon points="12,2 21,9 12,22 3,9" fill="#38bdf8" stroke="#fef08a" stroke-width="1.4"/></svg>`,
       linkIcon: `<svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>`,
       checkCircle: `<svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`
@@ -1131,9 +1146,7 @@
       const el = document.getElementById("toastBanner");
       if (!el) return;
       el.innerHTML = `
-        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#facc15">
-          <path d="M12 2l2.4 5.2 5.6.8-4 4 1 5.6-5-2.7-5 2.7 1-5.6-4-4 5.6-.8L12 2z"/>
-        </svg>
+        <span class="text-sm">❄️</span>
         <span>${message}</span>
       `;
       el.classList.remove("hidden");
@@ -1147,21 +1160,21 @@
       return Number(n || 0).toLocaleString("vi-VN");
     }
 
-    function startPetals() {
-      const colors = ["#facc15", "#fb7185", "#fde047", "#f43f5e"];
+    // Hiệu ứng tuyết rơi Giáng Sinh
+    function startSnowflakes() {
       setInterval(() => {
         if (document.hidden) return;
-        const p = document.createElement("div");
-        p.className = "petal";
-        const size = Math.random() * 5 + 6;
-        p.style.width = size + "px";
-        p.style.height = size + "px";
-        p.style.left = Math.random() * window.innerWidth + "px";
-        p.style.background = colors[Math.floor(Math.random() * colors.length)];
-        p.style.animationDuration = (Math.random() * 4 + 5) + "s";
-        document.body.appendChild(p);
-        setTimeout(() => p.remove(), 9500);
-      }, 420);
+        const flake = document.createElement("div");
+        flake.className = "snowflake";
+        const size = Math.random() * 5 + 4;
+        flake.style.width = size + "px";
+        flake.style.height = size + "px";
+        flake.style.left = Math.random() * window.innerWidth + "px";
+        flake.style.opacity = (Math.random() * 0.5 + 0.45).toFixed(2);
+        flake.style.animationDuration = (Math.random() * 4 + 4.5) + "s";
+        document.body.appendChild(flake);
+        setTimeout(() => flake.remove(), 9000);
+      }, 280);
     }
 
     function toggleSidebar(open) {
@@ -1186,12 +1199,12 @@
 
       document.querySelectorAll(".side-nav-btn").forEach(btn => {
         const isMatch = btn.getAttribute("data-nav") === tabId;
-        btn.classList.toggle("bg-red-900/55", isMatch);
-        btn.classList.toggle("border-amber-400", isMatch);
-        btn.classList.toggle("text-amber-200", isMatch);
+        btn.classList.toggle("bg-sky-900/55", isMatch);
+        btn.classList.toggle("border-sky-400", isMatch);
+        btn.classList.toggle("text-sky-100", isMatch);
         btn.classList.toggle("font-bold", isMatch);
         btn.classList.toggle("border-transparent", !isMatch);
-        btn.classList.toggle("text-amber-100/85", !isMatch);
+        btn.classList.toggle("text-sky-100/85", !isMatch);
         btn.classList.toggle("font-semibold", !isMatch);
       });
 
@@ -1210,14 +1223,14 @@
     // ==================== POPUP THÔNG BÁO CHUNG ====================
     const APP_POPUP_ICONS = {
       loading: `<svg class="w-16 h-16 pop-spin" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <circle cx="32" cy="32" r="26" stroke="rgba(250,204,21,0.18)" stroke-width="5"/>
-        <path d="M32 6a26 26 0 0 1 26 26" stroke="url(#popGold)" stroke-width="5" stroke-linecap="round"/>
-        <path d="M32 23l2.6 6.4L41 32l-6.4 2.6L32 41l-2.6-6.4L23 32l6.4-2.6z" fill="#fde047"/>
+        <circle cx="32" cy="32" r="26" stroke="rgba(56,189,248,0.22)" stroke-width="5"/>
+        <path d="M32 6a26 26 0 0 1 26 26" stroke="url(#popXmasGrad)" stroke-width="5" stroke-linecap="round"/>
+        <path d="M32 23l2.6 6.4L41 32l-6.4 2.6L32 41l-2.6-6.4L23 32l6.4-2.6z" fill="#e0f2fe"/>
       </svg>`,
       warn: `<svg class="w-16 h-16 pop-pulse" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <path d="M32 6L59 52a2 2 0 0 1-1.7 3H6.7A2 2 0 0 1 5 52z" fill="rgba(250,204,21,0.15)" stroke="url(#popGold)" stroke-width="3.5" stroke-linejoin="round"/>
-        <rect x="29" y="22" width="6" height="18" rx="3" fill="#fde047"/>
-        <circle cx="32" cy="46" r="3.4" fill="#fde047"/>
+        <path d="M32 6L59 52a2 2 0 0 1-1.7 3H6.7A2 2 0 0 1 5 52z" fill="rgba(56,189,248,0.15)" stroke="url(#popXmasGrad)" stroke-width="3.5" stroke-linejoin="round"/>
+        <rect x="29" y="22" width="6" height="18" rx="3" fill="#e0f2fe"/>
+        <circle cx="32" cy="46" r="3.4" fill="#e0f2fe"/>
       </svg>`,
       success: `<svg class="w-16 h-16" viewBox="0 0 64 64" fill="none" aria-hidden="true">
         <circle cx="32" cy="32" r="28" fill="rgba(16,185,129,0.15)" stroke="#34d399" stroke-width="3"/>
@@ -1230,15 +1243,15 @@
     };
 
     const APP_POPUP_TITLE_CLASS = {
-      loading: "from-amber-100 to-amber-400",
-      warn: "from-amber-100 to-amber-400",
+      loading: "from-white to-sky-300",
+      warn: "from-white to-sky-300",
       success: "from-emerald-200 to-emerald-400",
       error: "from-red-200 to-red-400"
     };
 
     const APP_POPUP_GLOW = {
-      loading: "rgba(250,204,21,0.35)",
-      warn: "rgba(250,204,21,0.35)",
+      loading: "rgba(56,189,248,0.35)",
+      warn: "rgba(56,189,248,0.35)",
       success: "rgba(16,185,129,0.4)",
       error: "rgba(220,38,38,0.4)"
     };
@@ -1246,7 +1259,7 @@
     let popHideTimer = null;
 
     function spawnPopConfetti(host) {
-      const colors = ["#fde047", "#facc15", "#f59e0b", "#ef4444", "#fef08a", "#34d399"];
+      const colors = ["#ffffff", "#38bdf8", "#ef4444", "#10b981", "#fde047", "#bae6fd"];
       for (let i = 0; i < 28; i++) {
         const c = document.createElement("span");
         c.className = "pop-confetti";
@@ -1363,7 +1376,6 @@
     let isBuffRunning = false;
 
     function syncBuffHomeUI() {
-      // Xóa cờ khóa max lượt cũ nếu còn lưu trong trình duyệt
       localStorage.removeItem("tlz_buff_maxed_date_2027");
 
       const tagEl = document.getElementById("buffHeaderStatusTag");
@@ -1376,8 +1388,8 @@
         }
         if (btnEl) {
           btnEl.disabled = false;
-          btnEl.innerHTML = `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#450a0a"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg><span>TIẾN HÀNH BUFF LIKE ĐẦU NĂM</span>`;
-          btnEl.className = "btn-gold-shimmer w-full py-3.5 px-4 rounded-xl text-red-950 font-black text-xs sm:text-sm tracking-wide uppercase active:scale-98 transition cursor-pointer flex items-center justify-center gap-2";
+          btnEl.innerHTML = `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#fde047"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg><span>TIẾN HÀNH BUFF LIKE GIÁNG SINH</span>`;
+          btnEl.className = "btn-xmas-shimmer w-full py-3.5 px-4 rounded-xl text-white font-black text-xs sm:text-sm tracking-wide uppercase active:scale-98 transition cursor-pointer flex items-center justify-center gap-2";
         }
       }
     }
@@ -1389,7 +1401,7 @@
 
     function isUidBlocked(uid) {
       if (/^\d{5,12}$/.test(uid)) {
-        if (/^(\d)+$/.test(uid) || uid.startsWith("0")) return true;
+        if (/^(\d) +$/.test(uid) || uid.startsWith("0")) return true;
       }
       const prefix = parseInt(uid.substring(0, 4), 10);
       if (prefix >= 1889 && prefix <= 1900) return true;
@@ -1410,7 +1422,7 @@
       }
 
       const msgEl = document.getElementById("homeStatusMsg");
-      msgEl.style.color = "#fde047";
+      msgEl.style.color = "#7dd3fc";
       msgEl.textContent = "Đang khởi tạo phiên làm việc bảo mật...";
       showAppPopup("loading", "Vui lòng chờ", "Đang khởi tạo phiên làm việc bảo mật...");
 
@@ -1472,15 +1484,15 @@
 
       if (tagEl) {
         tagEl.textContent = "ĐANG XÁC MINH";
-        tagEl.className = "px-2.5 py-1 rounded-full text-[10px] font-black bg-amber-400/20 text-amber-300 border border-amber-400/60";
+        tagEl.className = "px-2.5 py-1 rounded-full text-[10px] font-black bg-sky-400/20 text-sky-200 border border-sky-400/60";
       }
       if (btnEl) {
         btnEl.disabled = true;
         btnEl.textContent = "ĐANG XÁC MINH KEY & BUFF LIKE...";
-        btnEl.className = "w-full py-3.5 px-4 rounded-xl bg-amber-500/35 border border-amber-400/60 text-amber-200 font-black text-xs sm:text-sm tracking-wide uppercase opacity-80 cursor-wait";
+        btnEl.className = "w-full py-3.5 px-4 rounded-xl bg-sky-500/35 border border-sky-400/60 text-sky-100 font-black text-xs sm:text-sm tracking-wide uppercase opacity-80 cursor-wait";
       }
       if (msgEl) {
-        msgEl.style.color = "#fde047";
+        msgEl.style.color = "#7dd3fc";
         msgEl.textContent = "Đang xác minh Key với máy chủ & xử lý buff like cho UID " + uid + "...";
       }
 
@@ -1816,11 +1828,11 @@
           <button type="button" onclick="selectTopupPackage('${pkg.id}')"
             class="p-2.5 rounded-xl text-center transition cursor-pointer border-2 ${
               isSelected
-                ? "bg-gradient-to-b from-red-900/90 to-red-950 border-amber-300 shadow-[0_0_15px_rgba(250,204,21,0.32)]"
-                : "bg-[#110204] border-amber-400/25 hover:border-amber-400/60"
+                ? "bg-gradient-to-b from-sky-900/90 to-slate-950 border-sky-300 shadow-[0_0_15px_rgba(56,189,248,0.35)]"
+                : "bg-[#041020] border-sky-400/25 hover:border-sky-400/60"
             }">
-            <div class="text-[11px] font-extrabold text-amber-100 leading-snug">${pkg.label}</div>
-            <div class="text-[11px] font-black text-amber-400 mt-1 flex items-center justify-center gap-1">
+            <div class="text-[11px] font-extrabold text-sky-100 leading-snug">${pkg.label}</div>
+            <div class="text-[11px] font-black text-amber-300 mt-1 flex items-center justify-center gap-1">
               ${SVG_ICONS.coinSmall}
               <span>${formatNumber(pkg.cost)} Xu</span>
             </div>
@@ -1836,24 +1848,24 @@
       const orders = JSON.parse(localStorage.getItem("tlz_topup_orders_2027") || "[]");
       const historyBox = document.getElementById("topupHistoryBox");
       if (!orders.length) {
-        historyBox.innerHTML = `<div class="p-3 rounded-xl bg-[#110204] border border-amber-400/20 text-center text-[11px] text-amber-200/65">Chưa có đơn nạp game nào.</div>`;
+        historyBox.innerHTML = `<div class="p-3 rounded-xl bg-[#041020] border border-sky-400/20 text-center text-[11px] text-sky-200/65">Chưa có đơn nạp game nào.</div>`;
       } else {
         historyBox.innerHTML = orders.map(o => `
-          <div class="p-2.5 rounded-xl bg-[#110204] border border-amber-400/30 text-[11px] flex items-center justify-between gap-2">
+          <div class="p-2.5 rounded-xl bg-[#041020] border border-sky-400/30 text-[11px] flex items-center justify-between gap-2">
             <div>
-              <div class="font-extrabold text-amber-300">#${o.code} • ${o.pkgName}</div>
-              <div class="text-amber-100/75">ID: <b>${o.gameId}</b> • ${o.time}</div>
+              <div class="font-extrabold text-sky-300">#${o.code} • ${o.pkgName}</div>
+              <div class="text-sky-100/75">ID: <b>${o.gameId}</b> • ${o.time}</div>
             </div>
             <div class="text-right shrink-0">
               <div class="font-black text-emerald-400">-${formatNumber(o.cost)} Xu</div>
-              <div class="text-[10px] text-amber-200">${o.status}</div>
+              <div class="text-[10px] text-sky-200">${o.status}</div>
             </div>
           </div>
         `).join("");
       }
     }
 
-    // ==================== 3. TAB HÁI LỘC ĐẦU NĂM ====================
+    // ==================== 3. TAB MỞ QUÀ GIÁNG SINH ====================
     const LIXI_LINK_TASKS = [
       { id: "lx_1", title: "Nhiệm Vụ Vượt Link #1", reward: 1, url: "https://link4m.org/3OhkO52w" },
       { id: "lx_2", title: "Nhiệm Vụ Vượt Link #2", reward: 1, url: "https://link4m.org/3OhkO52w" },
@@ -1933,7 +1945,7 @@
       const state = getLixiState();
       if (state.turns <= 0) {
         playClickSound();
-        showToast("Bạn đã hết lượt mở lì xì hôm nay! Vượt link bên dưới để nhận thêm lượt.");
+        showToast("Bạn đã hết lượt mở quà hôm nay! Vượt link bên dưới để nhận thêm lượt.");
         return;
       }
 
@@ -1950,7 +1962,7 @@
       };
       saveLixiState(state);
       renderLixiTab();
-      showToast(`Chúc mừng! Bạn mở Lì Xì #${index + 1} nhận được +${won.label} (Tổng: ${formatNumber(totalXu)} Xu)`);
+      showToast(`Chúc mừng! Bạn mở Hộp Quà #${index + 1} nhận được +${won.label} (Tổng: ${formatNumber(totalXu)} Xu)`);
     }
 
     function startLixiTask(taskId, url) {
@@ -1975,7 +1987,7 @@
       state.revealedRound = null;
       saveLixiState(state);
       renderLixiTab();
-      showToast(`Đã cộng +${rewardTurns} lượt mở lì xì!`);
+      showToast(`Đã cộng +${rewardTurns} lượt mở quà Giáng Sinh!`);
     }
 
     function renderLixiTab() {
@@ -1985,7 +1997,7 @@
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#facc15">
           <path d="M20 7h-2.18A3 3 0 0015 3a3 3 0 00-3 2.09A3 3 0 009 3a3 3 0 00-2.82 4H4a2 2 0 00-2 2v3h9V7h2v5h9V9a2 2 0 00-2-2zM4 14v5a2 2 0 002 2h5v-7H4zm9 0v7h5a2 2 0 002-2v-5h-7z"/>
         </svg>
-        <span>Lượt mở hôm nay: ${state.turns}</span>
+        <span>Lượt mở quà hôm nay: ${state.turns}</span>
       `;
 
       const grid = document.getElementById("lixiGrid");
@@ -1996,39 +2008,41 @@
         grid.innerHTML = round.boxes.map((box, idx) => `
           <div class="p-2.5 rounded-2xl text-center border-2 ${
             box.picked
-              ? "bg-gradient-to-b from-amber-600/85 to-red-950 border-amber-300 shadow-[0_0_16px_rgba(250,204,21,0.45)]"
-              : "bg-[#120205]/90 border-dashed border-amber-400/35 opacity-85"
+              ? "bg-gradient-to-b from-rose-600/85 to-slate-950 border-amber-300 shadow-[0_0_16px_rgba(250,204,21,0.45)]"
+              : "bg-[#041020]/90 border-dashed border-sky-400/35 opacity-85"
           }">
-            <div class="text-[9.5px] font-bold ${box.picked ? "text-amber-200" : "text-amber-200/60"}">
-              ${box.picked ? "ĐÃ CHỌN" : "Ô #" + (idx + 1)}
+            <div class="text-[9.5px] font-bold ${box.picked ? "text-amber-200" : "text-sky-200/60"}">
+              ${box.picked ? "ĐÃ CHỌN" : "HỘP #" + (idx + 1)}
             </div>
-            <div class="text-sm font-black my-1 flex items-center justify-center gap-1 ${box.picked ? "text-amber-300" : "text-amber-100/80"}">
+            <div class="text-sm font-black my-1 flex items-center justify-center gap-1 ${box.picked ? "text-amber-300" : "text-sky-100/80"}">
               ${SVG_ICONS.diamondSmall}
               <span>${box.label}</span>
             </div>
-            <div class="text-[9.5px] ${box.picked ? "text-emerald-300 font-bold" : "text-amber-200/55"}">
-              ${box.picked ? "Trúng thưởng" : "Ô còn lại"}
+            <div class="text-[9.5px] ${box.picked ? "text-emerald-300 font-bold" : "text-sky-200/55"}">
+              ${box.picked ? "Trúng thưởng" : "Hộp còn lại"}
             </div>
           </div>
         `).join("");
 
         summary.classList.remove("hidden");
-        summary.innerHTML = `Bạn đã chọn <b>Lì Xì #${round.pickedIndex + 1}</b> và nhận <b>+${round.wonLabel}</b> (đã lật toàn bộ 6 ô). ${
+        summary.innerHTML = `Bạn đã chọn <b>Hộp Quà #${round.pickedIndex + 1}</b> và nhận <b>+${round.wonLabel}</b> (đã mở toàn bộ 6 hộp). ${
           state.turns > 0
-            ? `<button type="button" onclick="resetLixiRoundForNextTurn()" class="mt-2 w-full py-2 rounded-xl bg-gradient-to-r from-amber-300 to-amber-500 text-red-950 font-black text-[11px] uppercase cursor-pointer">Mở tiếp lượt còn lại (${state.turns} lượt)</button>`
+            ? `<button type="button" onclick="resetLixiRoundForNextTurn()" class="mt-2 w-full py-2 rounded-xl bg-gradient-to-r from-emerald-400 to-emerald-600 text-slate-950 font-black text-[11px] uppercase cursor-pointer">Mở tiếp lượt còn lại (${state.turns} lượt)</button>`
             : ""
         }`;
       } else {
         summary.classList.add("hidden");
         grid.innerHTML = Array.from({ length: 6 }, (_, idx) => `
           <button type="button" onclick="openLixiEnvelope(${idx})" ${state.turns <= 0 ? "disabled" : ""}
-            class="lixi-card relative overflow-hidden p-3 rounded-2xl bg-gradient-to-b from-red-600 via-red-800 to-red-950 border-2 border-amber-400 flex flex-col items-center justify-center min-h-[108px] cursor-pointer disabled:opacity-55 disabled:cursor-default shadow-lg">
-            <div class="absolute inset-x-0 top-0 h-5 bg-red-950/45 border-b border-amber-400/40 rounded-b-full"></div>
-            <div class="relative z-10 w-9 h-9 rounded-full bg-gradient-to-br from-amber-200 via-amber-400 to-amber-600 text-red-950 font-black text-sm flex items-center justify-center mb-1.5 shadow-md border border-amber-100">
-              福
+            class="gift-card relative overflow-hidden p-3 rounded-2xl bg-gradient-to-b from-rose-600 via-red-700 to-red-950 border-2 border-amber-300 flex flex-col items-center justify-center min-h-[108px] cursor-pointer disabled:opacity-55 disabled:cursor-default shadow-lg">
+            <!-- Dải ruy băng vàng trang trí hộp quà -->
+            <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-3 bg-amber-300/35 pointer-events-none"></div>
+            <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-3 bg-amber-300/35 pointer-events-none"></div>
+            <div class="relative z-10 w-9 h-9 rounded-full bg-gradient-to-br from-emerald-300 via-emerald-500 to-emerald-700 text-white font-black text-sm flex items-center justify-center mb-1.5 shadow-md border border-amber-200">
+              🎁
             </div>
-            <div class="text-xs font-extrabold text-amber-200">Lì Xì #${idx + 1}</div>
-            <div class="text-[10px] text-amber-100/85 mt-0.5">${state.turns > 0 ? "Chạm mở" : "Hết lượt"}</div>
+            <div class="relative z-10 text-xs font-extrabold text-amber-200">Hộp Quà #${idx + 1}</div>
+            <div class="relative z-10 text-[10px] text-white/90 mt-0.5">${state.turns > 0 ? "Chạm mở" : "Hết lượt"}</div>
           </button>
         `).join("");
       }
@@ -2037,17 +2051,17 @@
       taskList.innerHTML = LIXI_LINK_TASKS.map(task => {
         const claimed = state.claimedTasks.includes(task.id);
         const pending = state.pendingTaskId === task.id;
-        let actionHtml = `<button type="button" onclick="startLixiTask('${task.id}', '${task.url}')" class="px-3 py-1.5 rounded-xl bg-gradient-to-b from-amber-300 to-amber-500 text-red-950 text-[11px] font-black cursor-pointer shrink-0 shadow-sm">Vượt Link</button>`;
+        let actionHtml = `<button type="button" onclick="startLixiTask('${task.id}', '${task.url}')" class="px-3 py-1.5 rounded-xl bg-gradient-to-b from-emerald-400 to-emerald-600 text-slate-950 text-[11px] font-black cursor-pointer shrink-0 shadow-sm">Vượt Link</button>`;
         if (claimed) {
           actionHtml = `<span class="px-2.5 py-1.5 rounded-xl bg-emerald-950 border border-emerald-500/60 text-emerald-300 text-[10.5px] font-extrabold shrink-0">Đã Nhận</span>`;
         } else if (pending) {
-          actionHtml = `<button type="button" onclick="claimLixiTask('${task.id}', ${task.reward})" class="px-3 py-1.5 rounded-xl bg-emerald-400 text-red-950 text-[11px] font-black cursor-pointer shrink-0 shadow-sm">Nhận +${task.reward} Lượt</button>`;
+          actionHtml = `<button type="button" onclick="claimLixiTask('${task.id}', ${task.reward})" class="px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 text-[11px] font-black cursor-pointer shrink-0 shadow-sm">Nhận +${task.reward} Lượt</button>`;
         }
         return `
-          <div class="p-2.5 rounded-xl bg-[#120205] border border-amber-400/30 flex items-center justify-between gap-2">
+          <div class="p-2.5 rounded-xl bg-[#041020] border border-sky-400/30 flex items-center justify-between gap-2">
             <div>
-              <div class="text-xs font-bold text-amber-100">${task.title}</div>
-              <div class="text-[10.5px] text-amber-300">Thưởng: +${task.reward} lượt mở lì xì</div>
+              <div class="text-xs font-bold text-sky-100">${task.title}</div>
+              <div class="text-[10.5px] text-amber-300">Thưởng: +${task.reward} lượt mở quà</div>
             </div>
             ${actionHtml}
           </div>
@@ -2063,7 +2077,7 @@
       renderLixiTab();
     }
 
-    // ==================== 5. TAB ĐỐ VUI FREE FIRE ====================
+    // ==================== 5. TAB ĐỐ VUI GIÁNG SINH ====================
     const QUIZ_QUESTIONS = [
       {
         q: "Chế độ tạo bản đồ tự do trong Free Fire có tên là gì?",
@@ -2076,8 +2090,8 @@
         ans: 1
       },
       {
-        q: "Năm 2027 theo âm lịch là năm con giáp nào?",
-        opts: ["Bính Ngọ", "Đinh Mùi", "Ất Tỵ"],
+        q: "Lễ Giáng Sinh chính thức diễn ra vào ngày nào hằng năm?",
+        opts: ["Ngày 25/12", "Ngày 31/12", "Ngày 01/01"],
         ans: 0
       }
     ];
@@ -2096,8 +2110,8 @@
 
       const optBox = document.getElementById("quizOptionsBox");
       optBox.innerHTML = item.opts.map((opt, idx) => `
-        <button type="button" onclick="handleQuizAnswer(${idx})" class="w-full text-left px-3.5 py-3 rounded-xl bg-red-950/60 border border-amber-400/35 hover:border-amber-300 hover:bg-red-900/70 text-xs font-bold text-amber-100 transition cursor-pointer flex items-center gap-2.5">
-          <span class="w-6 h-6 rounded-lg bg-amber-400/15 border border-amber-400/50 text-amber-300 font-black flex items-center justify-center shrink-0">
+        <button type="button" onclick="handleQuizAnswer(${idx})" class="w-full text-left px-3.5 py-3 rounded-xl bg-slate-900/60 border border-sky-400/35 hover:border-sky-300 hover:bg-sky-900/50 text-xs font-bold text-sky-100 transition cursor-pointer flex items-center gap-2.5">
+          <span class="w-6 h-6 rounded-lg bg-sky-400/15 border border-sky-400/50 text-sky-300 font-black flex items-center justify-center shrink-0">
             ${String.fromCharCode(65 + idx)}
           </span>
           <span>${opt}</span>
@@ -2144,15 +2158,15 @@
       const list = JSON.parse(localStorage.getItem("tlz_buff_history_2027") || "[]");
       const box = document.getElementById("historyBox");
       if (!list.length) {
-        box.innerHTML = `<div class="p-4 rounded-xl bg-[#120205] border border-amber-400/25 text-center text-xs text-amber-200/70">Chưa có lịch sử buff nào được lưu trên trình duyệt này.</div>`;
+        box.innerHTML = `<div class="p-4 rounded-xl bg-[#041020] border border-sky-400/25 text-center text-xs text-sky-200/70">Chưa có lịch sử buff nào được lưu trên trình duyệt này.</div>`;
         return;
       }
 
       box.innerHTML = list.map(item => `
-        <div class="p-3 rounded-xl bg-[#120205] border border-amber-400/30 text-xs space-y-1">
+        <div class="p-3 rounded-xl bg-[#041020] border border-sky-400/30 text-xs space-y-1">
           <div class="flex justify-between font-bold">
-            <span class="text-amber-300">UID: ${item.uid}</span>
-            <span class="text-amber-200/70 text-[10.5px]">${item.time}</span>
+            <span class="text-sky-300">UID: ${item.uid}</span>
+            <span class="text-sky-200/70 text-[10.5px]">${item.time}</span>
           </div>
           <div class="text-emerald-400 font-semibold">${item.status}</div>
         </div>
@@ -2171,7 +2185,7 @@
       syncBuffHomeUI();
       updateSoundButtonUI();
       updateXuUI();
-      startPetals();
+      startSnowflakes();
       renderTopupGameTab();
       renderLixiTab();
       renderQuizTab();
