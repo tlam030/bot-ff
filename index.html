@@ -608,7 +608,7 @@
             <span>THÔNG BÁO &amp; LƯU Ý NĂM MỚI:</span>
           </div>
           <p>• Thời gian hoạt động: <b>09:00 - 23:00</b>.</p>
-          <p>• Mỗi ngày buff tối đa <b>200 like / UID</b>.</p>
+          <p>• Mỗi ngày buff tối đa <b>200 like / UID</b> (sau khi hoàn tất sẽ chuyển sang MAX LƯỢT TRONG NGÀY).</p>
           <p>• Buff bên khác rồi buff thêm bên đây không được cộng thêm.</p>
           <p>• Không fake VPN để vượt link, vi phạm sẽ bị hạn chế.</p>
 
@@ -957,7 +957,7 @@
       </div>
       <div class="text-xs text-amber-100/90 space-y-2 leading-relaxed">
         <p>• Chào mừng Xuân Bính Ngọ 2027 trên <b>BUFFLIKEFF.SITE</b>.</p>
-        <p>• Mỗi ngày có thể buff tối đa <b>200 like / UID</b>.</p>
+        <p>• Khi bấm Buff Like sẽ chuyển sang <b>MAX LƯỢT TRONG NGÀY</b> và lưu bền vững theo ngày.</p>
         <p>• Vượt chuỗi <b>7 link rút gọn</b> trong mục <b>Nạp Game Topup</b> để tích Xu và tạo đơn nạp game.</p>
         <p>• Mở <b>Hái Lộc Đầu Năm</b> (1 lượt miễn phí + 3 link nhận thêm lượt) và <b>Đố Vui Free Fire</b> mỗi ngày.</p>
         <p>• Hỗ trợ nhanh qua Telegram <b>@tlzproject</b>.</p>
@@ -1118,12 +1118,18 @@
     }
 
     // ==================== TIỆN ÍCH CHUNG ====================
+    // Ngày theo giờ Việt Nam (giống server), không dùng UTC để tránh lệch khi sang ngày mới
     function getTodayKey() {
-      const now = new Date();
-      const vnOffset = 7 * 60;
-      const localOffset = now.getTimezoneOffset();
-      const vnTime = new Date(now.getTime() + (vnOffset + localOffset) * 60000);
-      return vnTime.toISOString().slice(0, 10);
+      try {
+        return new Intl.DateTimeFormat("en-CA", {
+          timeZone: "Asia/Ho_Chi_Minh",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit"
+        }).format(new Date());
+      } catch (e) {
+        return new Date().toISOString().slice(0, 10);
+      }
     }
 
     let toastTimer = null;
@@ -1362,14 +1368,35 @@
     const bannedMessage = "Không được phép buff like vì tài khoản này nằm trong danh sách hạn chế!";
     let isBuffRunning = false;
 
-    function syncBuffHomeUI() {
-      // Xóa cờ khóa max lượt cũ nếu còn lưu trong trình duyệt
-      localStorage.removeItem("tlz_buff_maxed_date_2027");
+    function isBuffMaxedToday() {
+      const today = getTodayKey();
+      return localStorage.getItem("tlz_buff_maxed_date_2027") === today;
+    }
 
+    function markBuffMaxedToday() {
+      localStorage.setItem("tlz_buff_maxed_date_2027", getTodayKey());
+    }
+
+    function syncBuffHomeUI() {
       const tagEl = document.getElementById("buffHeaderStatusTag");
       const btnEl = document.getElementById("submitBuffBtn");
+      const msgEl = document.getElementById("homeStatusMsg");
 
-      if (!isBuffRunning) {
+      if (isBuffMaxedToday()) {
+        if (tagEl) {
+          tagEl.textContent = "MAX LƯỢT NGÀY";
+          tagEl.className = "px-2.5 py-1 rounded-full text-[10px] font-black bg-red-900/90 text-red-200 border border-red-400/50";
+        }
+        if (btnEl) {
+          btnEl.disabled = true;
+          btnEl.textContent = "MAX LƯỢT TRONG NGÀY";
+          btnEl.className = "w-full py-3.5 px-4 rounded-xl bg-red-950/90 border border-red-500/60 text-red-300 font-black text-xs sm:text-sm tracking-wide uppercase opacity-75 cursor-not-allowed";
+        }
+        if (msgEl) {
+          msgEl.style.color = "#fca5a5";
+          msgEl.textContent = "MAX LƯỢT TRONG NGÀY";
+        }
+      } else if (!isBuffRunning) {
         if (tagEl) {
           tagEl.textContent = "SẴN SÀNG";
           tagEl.className = "px-2.5 py-1 rounded-full text-[10px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/50";
@@ -1389,7 +1416,7 @@
 
     function isUidBlocked(uid) {
       if (/^\d{5,12}$/.test(uid)) {
-        if (/^(\d)+$/.test(uid) || uid.startsWith("0")) return true;
+        if (/^(\d)\1+$/.test(uid) || uid.startsWith("0")) return true;
       }
       const prefix = parseInt(uid.substring(0, 4), 10);
       if (prefix >= 1889 && prefix <= 1900) return true;
@@ -1397,8 +1424,36 @@
       return false;
     }
 
+    // ==================== GỌI API DÙNG CHUNG (timeout + JSON an toàn) ====================
+    async function apiRequest(url, options = {}, timeoutMs = 45000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, { cache: "no-store", ...options, signal: controller.signal });
+        const text = await res.text();
+        try {
+          return JSON.parse(text);
+        } catch (parseErr) {
+          throw new Error("Máy chủ trả về dữ liệu không hợp lệ (HTTP " + res.status + "): " + text.replace(/\s+/g, " ").slice(0, 80));
+        }
+      } catch (err) {
+        if (err && err.name === "AbortError") {
+          throw new Error("Máy chủ phản hồi quá lâu, vui lòng thử lại.");
+        }
+        throw err;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    // ==================== LẤY KEY: 3 LINK RÚT GỌN -> TOKEN.HTML -> TỰ ĐIỀN KEY ====================
+    const KEY_PATTERN = /^TLZ-[A-Z0-9-]{4,30}$/;
+    let isGetKeyBusy = false;
+
     async function goToGetKey() {
       playClickSound();
+      if (isGetKeyBusy) return;
+
       const uid = document.getElementById("uidInput").value.trim();
       if (!uid) {
         showAppPopup("warn", "Chưa nhập UID", "Bạn chưa nhập UID. Vui lòng nhập ID Game (UID) trước khi bấm Lấy Key!");
@@ -1410,30 +1465,68 @@
       }
 
       const msgEl = document.getElementById("homeStatusMsg");
+      isGetKeyBusy = true;
       msgEl.style.color = "#fde047";
-      msgEl.textContent = "Đang khởi tạo phiên làm việc bảo mật...";
-      showAppPopup("loading", "Vui lòng chờ", "Đang khởi tạo phiên làm việc bảo mật...");
+      msgEl.textContent = "Đang tạo phiên lấy Key bảo mật...";
+      showAppPopup("loading", "Vui lòng chờ", "Đang tạo phiên lấy Key và chuẩn bị 3 link vượt...");
 
       try {
-        const res = await fetch(`${SCRIPT_URL}?action=create_onetime_token&uid=${encodeURIComponent(uid)}`);
-        const data = await res.json();
+        const data = await apiRequest(`${SCRIPT_URL}?action=create_onetime_token&uid=${encodeURIComponent(uid)}`);
 
-        if (data.status === "success") {
-          const uniqueToken = data.token;
+        if (data && data.status === "success" && data.token && data.redirectUrl) {
           localStorage.setItem("tiz_current_uid", uid);
-          localStorage.setItem("tiz_pending_token", uniqueToken);
-          window.location.href = "https://link4m.net/Qqc0BYZn";
-        } else {
-          msgEl.style.color = "#f87171";
-          msgEl.textContent = "Lỗi tạo phiên: " + (data.message || "Không xác định");
-          hideAppPopup();
-          showAppPopup("error", "Lấy Key thất bại", "Lỗi tạo phiên: " + (data.message || "Không xác định"));
+          localStorage.setItem("tiz_pending_token", String(data.token));
+          msgEl.style.color = "#4ade80";
+          msgEl.textContent = "Đang chuyển sang link vượt 1/3...";
+          window.location.href = String(data.redirectUrl);
+          return;
         }
-      } catch (e) {
+
+        throw new Error((data && data.message) || "Không xác định");
+      } catch (err) {
+        const text = "Lỗi tạo phiên: " + (err.message || "Không xác định");
         msgEl.style.color = "#f87171";
-        msgEl.textContent = "Lỗi kết nối đến máy chủ! Vui lòng kiểm tra biến môi trường SCRIPT_URL trên Vercel.";
+        msgEl.textContent = text;
         hideAppPopup();
-        showAppPopup("error", "Lấy Key thất bại", "Lỗi kết nối đến máy chủ! Vui lòng kiểm tra lại SCRIPT_URL trên Vercel.");
+        showAppPopup("error", "Lấy Key thất bại", text);
+      } finally {
+        isGetKeyBusy = false;
+      }
+    }
+
+    // Quay lại từ token.html (?key=TLZ-...) hoặc đọc tiz_last_key: điền sẵn Key, xóa ?key= trên URL
+    function consumeKeyFromUrl() {
+      let url;
+      try {
+        url = new URL(window.location.href);
+      } catch (e) {
+        return;
+      }
+
+      const keyFromUrl = (url.searchParams.get("key") || "").trim().toUpperCase();
+      const keyFromStorage = (localStorage.getItem("tiz_last_key") || "").trim().toUpperCase();
+      const validFromUrl = KEY_PATTERN.test(keyFromUrl);
+      const finalKey = validFromUrl
+        ? keyFromUrl
+        : (KEY_PATTERN.test(keyFromStorage) ? keyFromStorage : "");
+
+      if (url.searchParams.has("key")) {
+        url.searchParams.delete("key");
+        window.history.replaceState({}, document.title, url.pathname + url.search + url.hash);
+      }
+
+      if (!finalKey) return;
+
+      document.getElementById("keyInput").value = finalKey;
+      localStorage.setItem("tiz_last_key", finalKey);
+
+      if (validFromUrl) {
+        const msgEl = document.getElementById("homeStatusMsg");
+        if (msgEl) {
+          msgEl.style.color = "#4ade80";
+          msgEl.textContent = "Đã nhận Key " + finalKey + " • Sẵn sàng buff like!";
+        }
+        showToast("Đã nhận Key! Bấm Tiến hành buff like để hoàn tất.");
       }
     }
 
@@ -1445,10 +1538,15 @@
 
     async function startBuffCountdown() {
       playClickSound();
+      if (isBuffMaxedToday()) {
+        syncBuffHomeUI();
+        showToast("Hôm nay đã MAX LƯỢT TRONG NGÀY! Vui lòng quay lại vào ngày mai.");
+        return;
+      }
       if (isBuffRunning) return;
 
       const uid = document.getElementById("uidInput").value.trim();
-      const key = document.getElementById("keyInput").value.trim();
+      const key = document.getElementById("keyInput").value.trim().toUpperCase();
       const msgEl = document.getElementById("homeStatusMsg");
 
       if (!uid) {
@@ -1487,27 +1585,21 @@
       showAppPopup("loading", "Đang xử lý buff like", "Đang xác minh Key và buff like cho UID " + uid + ", vui lòng chờ...");
 
       try {
-        const response = await fetch(SCRIPT_URL, {
+        const data = await apiRequest(SCRIPT_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            action: "verify_and_buff",
-            uid: uid,
-            key: key
-          })
+          body: JSON.stringify({ action: "verify_and_buff", uid: uid, key: key })
         });
-        const data = await response.json();
-        isBuffRunning = false;
 
-        if (data.status === "success") {
+        if (data && data.status === "success") {
           localStorage.removeItem("tiz_last_key");
           document.getElementById("keyInput").value = "";
 
+          markBuffMaxedToday();
           playMoneyReceivedSound();
 
-          const successMessage = data.message || `Buff like thành công cho UID ${uid} đợi xét duyệt 30p !`;
+          const successMessage = data.message || `Buff like thành công cho UID ${uid} (+200 like) • Hôm nay đã MAX LƯỢT TRONG NGÀY!`;
           addHistoryEntry(uid, successMessage);
-          syncBuffHomeUI();
 
           if (msgEl) {
             msgEl.style.color = "#4ade80";
@@ -1515,21 +1607,22 @@
           }
           showAppPopup("success", "Buff like thành công", successMessage);
         } else {
-          syncBuffHomeUI();
+          const errText = (data && data.message) || "Mã Key không hợp lệ hoặc đã được sử dụng!";
           if (msgEl) {
             msgEl.style.color = "#f87171";
-            msgEl.textContent = data.message || "Mã Key không hợp lệ hoặc đã được sử dụng!";
+            msgEl.textContent = errText;
           }
-          showAppPopup("error", "Buff like thất bại", data.message || "Mã Key không hợp lệ hoặc đã hết hạn!");
+          showAppPopup("error", "Buff like thất bại", errText);
         }
       } catch (err) {
-        isBuffRunning = false;
-        syncBuffHomeUI();
         if (msgEl) {
           msgEl.style.color = "#f87171";
-          msgEl.textContent = "Không thể kết nối đến Server! Kiểm tra lại biến SCRIPT_URL trên Vercel.";
+          msgEl.textContent = "Không thể kết nối đến Server: " + (err.message || "vui lòng thử lại.");
         }
-        showAppPopup("error", "Buff like thất bại", "Không thể kết nối đến Server! Kiểm tra lại SCRIPT_URL trên Vercel.");
+        showAppPopup("error", "Buff like thất bại", "Không thể kết nối đến Server! " + (err.message || "Vui lòng thử lại sau."));
+      } finally {
+        isBuffRunning = false;
+        syncBuffHomeUI();
       }
     }
 
@@ -1615,7 +1708,7 @@
         isTopupBusy = true;
         renderTopupGameTab();
 
-        const verifyRes = await fetch(SCRIPT_URL, {
+        const verifyData = await apiRequest(SCRIPT_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
@@ -1625,7 +1718,6 @@
             deviceId: devId
           })
         });
-        const verifyData = await verifyRes.json();
 
         if (!verifyData || !verifyData.callbackVerified) {
           isTopupBusy = false;
@@ -1638,7 +1730,7 @@
           return;
         }
 
-        const claimRes = await fetch(SCRIPT_URL, {
+        const claimData = await apiRequest(SCRIPT_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
@@ -1649,7 +1741,6 @@
             date: getTodayKey()
           })
         });
-        const claimData = await claimRes.json();
         isTopupBusy = false;
 
         if (claimData && claimData.status === "success" && claimData.tokenValid === true) {
@@ -1700,8 +1791,7 @@
       isTopupBusy = true;
       renderTopupGameTab();
       try {
-        const res = await fetch(`${SCRIPT_URL}?action=create_topup_link_token&step=${nextStep}&deviceId=${encodeURIComponent(devId)}&date=${encodeURIComponent(getTodayKey())}`);
-        const data = await res.json();
+        const data = await apiRequest(`${SCRIPT_URL}?action=create_topup_link_token&step=${nextStep}&deviceId=${encodeURIComponent(devId)}&date=${encodeURIComponent(getTodayKey())}`);
         isTopupBusy = false;
 
         if (data && data.status === "success" && data.token && data.redirectUrl) {
@@ -2182,8 +2272,79 @@
       if (savedUid) document.getElementById("uidInput").value = savedUid;
       if (savedKey) document.getElementById("keyInput").value = savedKey;
 
+      consumeKeyFromUrl();
       consumeTopupCallbackAndAutoClaim();
     });
   </script>
+
+<!-- ==================== NHẠC NỀN (YouTube, tự lặp lại khi hết bài) ==================== -->
+<iframe id="bgMusicFrame"
+  src="https://www.youtube.com/embed/DQ1vMfn-x4w?enablejsapi=1&loop=1&playlist=DQ1vMfn-x4w&controls=0&playsinline=1&rel=0"
+  allow="autoplay; encrypted-media"
+  title="Nhạc nền"
+  aria-hidden="true" tabindex="-1"
+  style="position:fixed;right:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none;border:0;"></iframe>
+<style>
+  #bgMusicBtn .bgm-wave { transition: opacity .3s ease; opacity: .35; }
+  #bgMusicBtn.is-playing .bgm-wave { opacity: 1; animation: bgmPulse 1s ease-in-out infinite alternate; }
+  #bgMusicBtn.is-playing .bgm-wave.w2 { animation-delay: .35s; }
+  #bgMusicBtn:focus-visible { outline: 2px solid #fde047; outline-offset: 3px; }
+  @keyframes bgmPulse { from { opacity: .3; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { #bgMusicBtn.is-playing .bgm-wave { animation: none; } }
+</style>
+<button type="button" id="bgMusicBtn"
+  aria-label="Bật/tắt nhạc nền" title="Bật nhạc nền" aria-pressed="false"
+  style="position:fixed;right:14px;bottom:96px;z-index:60;width:50px;height:50px;border-radius:9999px;border:1.5px solid rgba(250,204,21,.75);background:radial-gradient(circle at 30% 25%,#b91c1c,#450a0a 70%);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.55),0 0 14px rgba(250,204,21,.25);cursor:pointer;opacity:.7;transition:opacity .2s ease,transform .15s ease;">
+  <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+    <defs>
+      <linearGradient id="bgmGold" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fef08a"/>
+        <stop offset="1" stop-color="#f59e0b"/>
+      </linearGradient>
+    </defs>
+    <path class="bgm-wave w1" d="M25.5 12 Q27.8 14.5 25.5 17" fill="none" stroke="#fde047" stroke-width="1.8" stroke-linecap="round"/>
+    <path class="bgm-wave w2" d="M28.4 9 Q31.2 14.5 28.4 20" fill="none" stroke="#facc15" stroke-width="1.6" stroke-linecap="round"/>
+    <ellipse cx="9" cy="22" rx="3.6" ry="2.9" fill="url(#bgmGold)" transform="rotate(-18 9 22)"/>
+    <ellipse cx="18" cy="19" rx="3.6" ry="2.9" fill="url(#bgmGold)" transform="rotate(-18 18 19)"/>
+    <rect x="11.4" y="8" width="1.9" height="14" rx="0.9" fill="url(#bgmGold)"/>
+    <rect x="20.4" y="5" width="1.9" height="14" rx="0.9" fill="url(#bgmGold)"/>
+    <path d="M11.4 8 L22.3 5 L22.3 8.6 L11.4 11.6 Z" fill="url(#bgmGold)"/>
+  </svg>
+</button>
+<script>
+(function () {
+  const frame = document.getElementById("bgMusicFrame");
+  const btn = document.getElementById("bgMusicBtn");
+  let playing = false;
+
+  // Điều khiển trình phát YouTube qua postMessage (cần enablejsapi=1 trong src)
+  function sendCommand(func) {
+    try {
+      frame.contentWindow.postMessage(
+        JSON.stringify({ event: "command", func: func, args: "" }),
+        "*"
+      );
+    } catch (e) {}
+  }
+
+  function render() {
+    btn.style.opacity = playing ? "1" : "0.7";
+    btn.classList.toggle("is-playing", playing);
+    btn.title = playing ? "Tắt nhạc nền" : "Bật nhạc nền";
+    btn.setAttribute("aria-pressed", String(playing));
+  }
+
+  btn.addEventListener("click", function () {
+    try {
+      playing = !playing;
+      sendCommand(playing ? "playVideo" : "pauseVideo");
+    } finally {
+      render();
+    }
+  });
+
+  render();
+})();
+</script>
 </body>
 </html>
