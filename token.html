@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="noindex">
-  <title>Nhận Key - BUFFLIKEFF.SITE | Xuân Bính Ngọ 2027</title>
+  <title>Nhận Key - BUFFLIKEFF.SITE | Giáng Sinh 2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -14,8 +14,12 @@
       --gold-1: #fef08a;
       --gold-2: #facc15;
       --gold-3: #f59e0b;
-      --cream: #fff8e7;
-      --muted: rgba(254, 243, 199, 0.72);
+      --xmas-red: #dc2626;
+      --xmas-green: #16a34a;
+      --ice-1: #e0f2fe;
+      --ice-2: #7dd3fc;
+      --cream: #f8fafc;
+      --muted: rgba(226, 232, 240, 0.76);
       --ok: #4ade80;
       --err: #f87171;
     }
@@ -36,9 +40,10 @@
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
       background:
-        radial-gradient(ellipse 90% 55% at 50% -10%, rgba(220, 38, 38, 0.45), transparent 70%),
-        radial-gradient(circle at 85% 90%, rgba(250, 204, 21, 0.10), transparent 45%),
-        linear-gradient(180deg, #2b040a 0%, #120205 60%, #080102 100%);
+        radial-gradient(ellipse 95% 55% at 50% -10%, rgba(22, 163, 74, 0.35), transparent 70%),
+        radial-gradient(circle at 15% 85%, rgba(220, 38, 38, 0.25), transparent 50%),
+        radial-gradient(circle at 85% 90%, rgba(125, 211, 252, 0.14), transparent 45%),
+        linear-gradient(180deg, #061812 0%, #040d14 55%, #02060a 100%);
     }
 
     body::before {
@@ -46,9 +51,9 @@
       position: fixed;
       inset: 0;
       pointer-events: none;
-      opacity: 0.05;
-      background-image: radial-gradient(#facc15 1px, transparent 1px);
-      background-size: 22px 22px;
+      opacity: 0.06;
+      background-image: radial-gradient(#e0f2fe 1px, transparent 1px);
+      background-size: 24px 24px;
       z-index: 0;
     }
 
@@ -62,18 +67,19 @@
       align-items: center;
     }
 
-    .lantern {
-      width: 70px;
+    /* Chuông & lá thông Giáng Sinh */
+    .xmas-ornament {
+      width: 82px;
       height: auto;
       transform-origin: top center;
-      animation: sway 3.6s ease-in-out infinite;
-      margin-bottom: -4px;
-      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.6));
+      animation: sway 3.4s ease-in-out infinite;
+      margin-bottom: -6px;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.65));
     }
 
     @keyframes sway {
-      0%, 100% { transform: rotate(-4deg); }
-      50% { transform: rotate(4deg); }
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(5deg); }
     }
 
     .card {
@@ -81,15 +87,15 @@
       width: 100%;
       border-radius: 28px;
       padding: 24px 20px 22px;
-      background: linear-gradient(165deg, rgba(54, 8, 16, 0.95), rgba(20, 3, 7, 0.98));
-      border: 1.5px solid rgba(250, 204, 21, 0.55);
+      background: linear-gradient(165deg, rgba(11, 34, 28, 0.94), rgba(8, 17, 26, 0.98));
+      border: 1.5px solid rgba(125, 211, 252, 0.45);
       box-shadow:
         0 24px 50px -12px rgba(0, 0, 0, 0.9),
-        0 0 36px rgba(250, 204, 21, 0.14),
-        inset 0 1px 0 rgba(254, 240, 138, 0.25);
+        0 0 38px rgba(22, 163, 74, 0.2),
+        inset 0 1px 0 rgba(224, 242, 254, 0.25);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      transition: box-shadow 0.5s ease;
+      transition: box-shadow 0.5s ease, border-color 0.5s ease;
     }
 
     .card::before {
@@ -97,15 +103,39 @@
       position: absolute;
       inset: 7px;
       border-radius: 22px;
-      border: 1px dashed rgba(250, 204, 21, 0.2);
+      border: 1px dashed rgba(250, 204, 21, 0.28);
       pointer-events: none;
     }
 
     .card.is-success {
+      border-color: rgba(250, 204, 21, 0.65);
       box-shadow:
         0 24px 50px -12px rgba(0, 0, 0, 0.9),
-        0 0 56px rgba(250, 204, 21, 0.28),
+        0 0 56px rgba(250, 204, 21, 0.26),
         inset 0 1px 0 rgba(254, 240, 138, 0.3);
+    }
+
+    /* Dải đèn nhấp nháy Giáng Sinh trên đỉnh thẻ */
+    .garland {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+    .bulb {
+      width: 8px;
+      height: 11px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      animation: twinkle 1.6s infinite alternate;
+    }
+    .bulb:nth-child(4n+1) { background: #ef4444; box-shadow: 0 0 8px #ef4444; animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #facc15; box-shadow: 0 0 8px #facc15; animation-delay: 0.4s; }
+    .bulb:nth-child(4n+3) { background: #22c55e; box-shadow: 0 0 8px #22c55e; animation-delay: 0.8s; }
+    .bulb:nth-child(4n+4) { background: #38bdf8; box-shadow: 0 0 8px #38bdf8; animation-delay: 1.2s; }
+
+    @keyframes twinkle {
+      0% { opacity: 0.45; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.1); }
     }
 
     .brand {
@@ -116,13 +146,13 @@
       margin: 0 auto;
       padding: 6px 12px;
       border-radius: 999px;
-      background: rgba(69, 10, 10, 0.8);
-      border: 1px solid rgba(250, 204, 21, 0.45);
+      background: rgba(153, 27, 27, 0.78);
+      border: 1px solid rgba(250, 204, 21, 0.5);
       font-size: 10.5px;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--gold-2);
+      color: var(--gold-1);
     }
 
     h1 {
@@ -131,7 +161,7 @@
       font-size: 22px;
       font-weight: 900;
       letter-spacing: 0.02em;
-      background: linear-gradient(90deg, #fef3c7, #facc15 50%, #f59e0b);
+      background: linear-gradient(90deg, #ffffff, #bae6fd 45%, #fde047);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -147,7 +177,7 @@
     }
     .status.ok { color: var(--ok); }
     .status.err { color: var(--err); }
-    .status.loading { color: var(--gold-2); }
+    .status.loading { color: var(--ice-2); }
 
     /* Thanh tiến trình 3 link -> nhận key */
     .steps {
@@ -176,13 +206,13 @@
       right: 50%;
       width: 100%;
       height: 2px;
-      background: rgba(250, 204, 21, 0.22);
+      background: rgba(125, 211, 252, 0.25);
       z-index: 0;
       transition: background 0.4s ease;
     }
 
     .step.done:not(:first-child)::before {
-      background: linear-gradient(90deg, var(--gold-3), var(--gold-2));
+      background: linear-gradient(90deg, #22c55e, #facc15);
     }
 
     .dot {
@@ -194,9 +224,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #1a0307;
-      border: 1.5px solid rgba(250, 204, 21, 0.4);
-      color: var(--gold-2);
+      background: #07131a;
+      border: 1.5px solid rgba(125, 211, 252, 0.45);
+      color: var(--ice-1);
       font-size: 12px;
       font-weight: 900;
       transition: all 0.35s ease;
@@ -209,10 +239,10 @@
     }
 
     .step.done .dot {
-      background: linear-gradient(135deg, var(--gold-1), var(--gold-2), var(--gold-3));
-      border-color: var(--gold-1);
-      color: #450a0a;
-      box-shadow: 0 0 14px rgba(250, 204, 21, 0.45);
+      background: linear-gradient(135deg, #22c55e, #15803d);
+      border-color: #fde047;
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(34, 197, 94, 0.5);
     }
     .step.done .dot b { display: none; }
     .step.done .dot .ck { display: block; }
@@ -222,7 +252,7 @@
     }
 
     @keyframes pulse {
-      50% { box-shadow: 0 0 0 7px rgba(250, 204, 21, 0.12); }
+      50% { box-shadow: 0 0 0 7px rgba(125, 211, 252, 0.16); }
     }
 
     .lbl {
@@ -230,18 +260,18 @@
       font-weight: 700;
       color: var(--muted);
     }
-    .step.done .lbl { color: var(--gold-2); }
+    .step.done .lbl { color: var(--gold-1); }
 
     .uid-tag {
       width: max-content;
       margin: 0 auto 14px;
       padding: 4px 10px;
       border-radius: 8px;
-      background: #120205;
-      border: 1px solid rgba(250, 204, 21, 0.3);
+      background: rgba(7, 19, 26, 0.85);
+      border: 1px solid rgba(125, 211, 252, 0.35);
       font-size: 11px;
       font-weight: 700;
-      color: var(--gold-1);
+      color: var(--ice-1);
     }
 
     .stage {
@@ -262,8 +292,8 @@
     .key-box {
       padding: 18px 12px;
       border-radius: 18px;
-      background: #120205;
-      border: 2px dashed rgba(250, 204, 21, 0.7);
+      background: rgba(5, 14, 20, 0.9);
+      border: 2px dashed rgba(250, 204, 21, 0.72);
       text-align: center;
     }
 
@@ -273,7 +303,7 @@
       font-weight: 900;
       letter-spacing: 0.12em;
       color: var(--gold-2);
-      text-shadow: 0 0 18px rgba(250, 204, 21, 0.35);
+      text-shadow: 0 0 18px rgba(250, 204, 21, 0.38);
       word-break: break-all;
       user-select: all;
     }
@@ -298,24 +328,25 @@
     .btn:active { transform: scale(0.98); }
     .btn:focus-visible { outline: 2px solid var(--gold-1); outline-offset: 3px; }
 
-    .btn-gold {
-      background: linear-gradient(135deg, #fde047, #facc15 45%, #f59e0b);
-      color: #450a0a;
-      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    .btn-xmas-red {
+      background: linear-gradient(135deg, #ef4444, #dc2626 50%, #991b1b);
+      color: #ffffff;
+      border: 1px solid rgba(254, 240, 138, 0.45);
+      box-shadow: 0 8px 22px rgba(220, 38, 38, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
-    .btn-gold:hover { filter: brightness(1.05); }
+    .btn-xmas-red:hover { filter: brightness(1.06); }
 
-    .btn-red {
-      background: linear-gradient(180deg, #b91c1c, #450a0a);
+    .btn-xmas-green {
+      background: linear-gradient(180deg, #16a34a, #14532d);
       color: var(--gold-1);
-      border: 1px solid rgba(250, 204, 21, 0.55);
+      border: 1px solid rgba(250, 204, 21, 0.5);
     }
-    .btn-red:hover { filter: brightness(1.1); }
+    .btn-xmas-green:hover { filter: brightness(1.08); }
 
     .btn-ghost {
-      background: rgba(69, 10, 10, 0.85);
-      color: var(--gold-1);
-      border: 1px solid rgba(250, 204, 21, 0.45);
+      background: rgba(15, 35, 42, 0.85);
+      color: var(--ice-1);
+      border: 1px solid rgba(125, 211, 252, 0.38);
       font-size: 12px;
       margin-top: 14px;
     }
@@ -325,8 +356,8 @@
     .redirect {
       padding: 10px 12px;
       border-radius: 14px;
-      background: rgba(18, 2, 5, 0.7);
-      border: 1px solid rgba(250, 204, 21, 0.25);
+      background: rgba(5, 14, 20, 0.75);
+      border: 1px solid rgba(125, 211, 252, 0.25);
       font-size: 11.5px;
       font-weight: 600;
       color: var(--muted);
@@ -356,7 +387,7 @@
       height: 6px;
       margin-top: 8px;
       border-radius: 999px;
-      background: rgba(250, 204, 21, 0.14);
+      background: rgba(125, 211, 252, 0.16);
       overflow: hidden;
     }
 
@@ -365,7 +396,7 @@
       height: 100%;
       width: 100%;
       border-radius: inherit;
-      background: linear-gradient(90deg, #f59e0b, #fde047, #34d399);
+      background: linear-gradient(90deg, #ef4444, #facc15, #22c55e);
     }
 
     .loader {
@@ -374,11 +405,11 @@
       gap: 14px;
       padding: 14px;
       border-radius: 16px;
-      background: #120205;
-      border: 1px solid rgba(250, 204, 21, 0.3);
+      background: rgba(5, 14, 20, 0.88);
+      border: 1px solid rgba(125, 211, 252, 0.32);
     }
 
-    .loader-title { font-size: 13px; font-weight: 800; color: var(--gold-1); }
+    .loader-title { font-size: 13px; font-weight: 800; color: var(--ice-1); }
     .loader-sub { font-size: 11px; font-weight: 500; color: var(--muted); margin-top: 2px; }
 
     .ring {
@@ -386,7 +417,7 @@
       height: 38px;
       flex: none;
       border-radius: 50%;
-      border: 3px solid rgba(250, 204, 21, 0.2);
+      border: 3px solid rgba(125, 211, 252, 0.22);
       border-top-color: var(--gold-2);
       animation: spin 0.9s linear infinite;
     }
@@ -396,7 +427,7 @@
     .skeleton {
       height: 44px;
       border-radius: 14px;
-      background: linear-gradient(90deg, rgba(250, 204, 21, 0.06), rgba(250, 204, 21, 0.18), rgba(250, 204, 21, 0.06));
+      background: linear-gradient(90deg, rgba(125, 211, 252, 0.06), rgba(125, 211, 252, 0.18), rgba(125, 211, 252, 0.06));
       background-size: 200% 100%;
       animation: shine 1.4s linear infinite;
     }
@@ -413,7 +444,7 @@
       align-items: flex-start;
       padding: 14px;
       border-radius: 16px;
-      background: #140205;
+      background: rgba(20, 4, 8, 0.92);
       border: 1px solid rgba(248, 113, 113, 0.55);
       font-size: 12.5px;
       font-weight: 600;
@@ -434,7 +465,7 @@
       max-width: 90vw;
       padding: 10px 16px;
       border-radius: 14px;
-      background: #26050b;
+      background: #0b241d;
       border: 1px solid rgba(250, 204, 21, 0.75);
       color: var(--gold-1);
       font-size: 12px;
@@ -448,19 +479,22 @@
       transform: translate(-50%, 0);
     }
 
-    .petal {
+    /* Tuyết rơi */
+    .snowflake {
       position: fixed;
-      top: -20px;
+      top: -16px;
       z-index: 1;
       pointer-events: none;
-      border-radius: 100% 0 100% 0;
-      box-shadow: 0 0 6px rgba(250, 204, 21, 0.35);
-      animation: fall linear forwards;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 30%, rgba(224, 242, 254, 0.4) 100%);
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.65);
+      animation: snowfall linear forwards;
     }
 
-    @keyframes fall {
-      0% { transform: translateY(-20px) rotate(0deg); opacity: 0.9; }
-      100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+    @keyframes snowfall {
+      0% { transform: translateY(-16px) translateX(0); opacity: 0.95; }
+      50% { transform: translateY(50vh) translateX(14px); }
+      100% { transform: translateY(105vh) translateX(-10px); opacity: 0.1; }
     }
 
     .confetti {
@@ -486,7 +520,7 @@
       margin: 16px 0 0;
       font-size: 10.5px;
       font-weight: 500;
-      color: rgba(254, 243, 199, 0.5);
+      color: rgba(226, 232, 240, 0.55);
       text-align: center;
     }
 
@@ -502,30 +536,41 @@
 
   <div class="wrap">
     <div aria-hidden="true">
-      <svg class="lantern" viewBox="0 0 70 96" fill="none">
+      <!-- Chuông vàng & lá nhựa ruồi Giáng Sinh -->
+      <svg class="xmas-ornament" viewBox="0 0 90 88" fill="none">
         <defs>
-          <linearGradient id="lanternGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#fde047"/>
-            <stop offset="55%" stop-color="#dc2626"/>
-            <stop offset="100%" stop-color="#7f1d1d"/>
+          <linearGradient id="bellGold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fef08a"/>
+            <stop offset="50%" stop-color="#facc15"/>
+            <stop offset="100%" stop-color="#d97706"/>
           </linearGradient>
         </defs>
-        <line x1="35" y1="0" x2="35" y2="14" stroke="#facc15" stroke-width="2"/>
-        <rect x="22" y="13" width="26" height="6" rx="2" fill="#f59e0b"/>
-        <path d="M24 19 C 8 34, 8 62, 24 76 L 46 76 C 62 62, 62 34, 46 19 Z" fill="url(#lanternGrad)" stroke="#facc15" stroke-width="1.6"/>
-        <path d="M35 19 L35 76" stroke="#facc15" stroke-width="1" opacity="0.5"/>
-        <rect x="25" y="76" width="20" height="6" rx="2" fill="#f59e0b"/>
-        <line x1="35" y1="82" x2="35" y2="92" stroke="#facc15" stroke-width="2"/>
-        <circle cx="35" cy="94" r="2.5" fill="#fde047"/>
+        <line x1="45" y1="0" x2="45" y2="14" stroke="#facc15" stroke-width="2"/>
+        <!-- Lá nhựa ruồi -->
+        <path d="M45 20 C 32 10, 18 14, 16 24 C 24 26, 33 27, 45 20 Z" fill="#16a34a" stroke="#4ade80" stroke-width="1"/>
+        <path d="M45 20 C 58 10, 72 14, 74 24 C 66 26, 57 27, 45 20 Z" fill="#15803d" stroke="#4ade80" stroke-width="1"/>
+        <!-- Chuông vàng -->
+        <path d="M45 22 C 30 22, 24 38, 20 56 L 70 56 C 66 38, 60 22, 45 22 Z" fill="url(#bellGold)" stroke="#fef08a" stroke-width="1.4"/>
+        <ellipse cx="45" cy="56" rx="25" ry="5" fill="#b45309"/>
+        <circle cx="45" cy="61" r="5" fill="#fde047"/>
+        <!-- Nơ đỏ & quả mọng -->
+        <circle cx="45" cy="20" r="4" fill="#ef4444"/>
+        <circle cx="39" cy="23" r="3" fill="#dc2626"/>
+        <circle cx="51" cy="23" r="3" fill="#dc2626"/>
       </svg>
     </div>
 
     <section class="card" id="card">
+      <div class="garland" aria-hidden="true">
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      </div>
+
       <div class="brand">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="#facc15" aria-hidden="true">
-          <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#fde047" aria-hidden="true">
+          <path d="M12 2L14.8 8.5L22 9.2L16.5 13.9L18.2 21L12 17.2L5.8 21L7.5 13.9L2 9.2L9.2 8.5L12 2Z"/>
         </svg>
-        BUFFLIKEFF.SITE · 2027
+        BUFFLIKEFF.SITE · XMAS 2026
       </div>
 
       <h1 id="title">Đang Nhận Key</h1>
@@ -546,7 +591,7 @@
         </li>
         <li class="step">
           <span class="dot"><b>4</b><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
-          <span class="lbl">Nhận Key</span>
+          <span class="lbl">Nhận Quà</span>
         </li>
       </ol>
 
@@ -572,11 +617,11 @@
     const AUTO_REDIRECT_SECONDS = 3;
     const KEY_PATTERN = /^TLZ-[A-Z0-9-]{4,30}$/;
 
-    const LOCKED_KEY_STORAGE = "tlz_locked_key_2027";
+    const LOCKED_KEY_STORAGE = "tlz_locked_key_2026_xmas";
     const LAST_KEY_STORAGE = "tiz_last_key";
     const PENDING_TOKEN_STORAGE = "tiz_pending_token";
     const CURRENT_UID_STORAGE = "tiz_current_uid";
-    const SOUND_STORAGE = "tlz_sound_2027";
+    const SOUND_STORAGE = "tlz_sound_xmas";
 
     const ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
     const ICON_HOME = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>';
@@ -742,36 +787,37 @@
     }
 
     function playClick() {
-      playTone(680, 0.05, "sine", 0.08, 0);
+      playTone(740, 0.05, "sine", 0.08, 0);
     }
 
+    /* Giai điệu Jingle Bells ngắn khi nhận Key thành công */
     function playSuccess() {
-      playTone(660, 0.12, "triangle", 0.14, 0);
-      playTone(880, 0.12, "triangle", 0.14, 0.08);
-      playTone(1320, 0.22, "triangle", 0.14, 0.16);
+      playTone(659.25, 0.11, "triangle", 0.14, 0.00); // E5
+      playTone(659.25, 0.11, "triangle", 0.14, 0.13); // E5
+      playTone(659.25, 0.20, "triangle", 0.15, 0.26); // E5
+      playTone(783.99, 0.12, "triangle", 0.14, 0.48); // G5
+      playTone(1046.50, 0.26, "triangle", 0.15, 0.62); // C6
     }
 
-    function startPetals() {
+    function startSnow() {
       if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      const colors = ["#facc15", "#fb7185", "#fde047", "#f43f5e"];
       setInterval(() => {
         if (document.hidden) return;
-        const p = document.createElement("span");
-        p.className = "petal";
-        const size = 6 + Math.random() * 5;
-        p.style.width = size + "px";
-        p.style.height = size + "px";
-        p.style.left = (Math.random() * 100) + "vw";
-        p.style.background = colors[Math.floor(Math.random() * colors.length)];
-        p.style.animationDuration = (5 + Math.random() * 4) + "s";
-        document.body.appendChild(p);
-        setTimeout(() => p.remove(), 9500);
-      }, 520);
+        const s = document.createElement("span");
+        s.className = "snowflake";
+        const size = 4 + Math.random() * 5;
+        s.style.width = size + "px";
+        s.style.height = size + "px";
+        s.style.left = (Math.random() * 100) + "vw";
+        s.style.animationDuration = (5 + Math.random() * 5) + "s";
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 10500);
+      }, 360);
     }
 
     function spawnConfetti() {
-      const colors = ["#fde047", "#facc15", "#f59e0b", "#ef4444", "#fef08a", "#34d399"];
-      for (let i = 0; i < 26; i++) {
+      const colors = ["#ef4444", "#22c55e", "#facc15", "#ffffff", "#38bdf8", "#fde047"];
+      for (let i = 0; i < 28; i++) {
         const s = document.createElement("span");
         s.className = "confetti";
         s.style.background = colors[Math.floor(Math.random() * colors.length)];
@@ -838,7 +884,7 @@
     function setBusyUI() {
       els.card.classList.remove("is-success");
       els.title.textContent = "Đang Nhận Key";
-      setStatus("Đang xác minh phiên và tạo Key cho bạn...", "loading");
+      setStatus("Đang xác minh phiên và gói quà Key cho bạn...", "loading");
       setSteps("loading");
       els.stage.innerHTML = `
         <div class="loader">
@@ -858,9 +904,9 @@
       clearTimers();
 
       els.card.classList.add("is-success");
-      els.title.textContent = "Mã Key Của Bạn";
+      els.title.textContent = "Quà Key Giáng Sinh";
       setStatus(
-        restored ? "Key đã được lưu sẵn trên thiết bị này hôm nay." : "Xác thực thành công! Key đã sẵn sàng.",
+        restored ? "Key đã được lưu sẵn trên thiết bị này hôm nay." : "Giáng Sinh an lành! Key của bạn đã sẵn sàng.",
         "ok"
       );
       setSteps("done");
@@ -871,8 +917,8 @@
         <div class="key-box">
           <span class="key-text" id="keyText"></span>
         </div>
-        <button type="button" class="btn btn-gold" id="copyBtn">${ICON_COPY}<span>Sao chép Key</span></button>
-        <a class="btn btn-red" id="homeKeyBtn" href="${homeUrl(key)}">${ICON_HOME}<span>Quay lại trang chủ &amp; tự điền Key</span></a>
+        <button type="button" class="btn btn-xmas-red" id="copyBtn">${ICON_COPY}<span>Sao chép Key</span></button>
+        <a class="btn btn-xmas-green" id="homeKeyBtn" href="${homeUrl(key)}">${ICON_HOME}<span>Quay lại trang chủ &amp; tự điền Key</span></a>
         <div class="redirect" id="redirectBox"${restored ? " hidden" : ""}>
           <div class="redirect-row">
             <span id="redirectText"></span>
@@ -944,8 +990,8 @@
 
       els.stage.innerHTML = `
         <div class="error-box">${ICON_WARN}<p>${escapeHtml(message)}</p></div>
-        ${canRetry ? `<button type="button" class="btn btn-gold" id="retryBtn">Thử lại</button>` : ""}
-        <a class="btn btn-red" href="${HOME_URL}">${ICON_HOME}<span>Lấy Key lại từ trang chủ</span></a>
+        ${canRetry ? `<button type="button" class="btn btn-xmas-red" id="retryBtn">Thử lại</button>` : ""}
+        <a class="btn btn-xmas-green" href="${HOME_URL}">${ICON_HOME}<span>Lấy Key lại từ trang chủ</span></a>
       `;
 
       if (canRetry) {
@@ -957,7 +1003,6 @@
       playTone(260, 0.14, "sawtooth", 0.09, 0);
     }
 
-    // Lỗi mạng/server: nếu đã có Key khóa trong ngày đúng token này thì hiển thị luôn (F5 không mất Key)
     function handleFailure(token, message) {
       const locked = readLockedRecord();
       if (locked && locked.token === token) {
@@ -1020,7 +1065,6 @@
         handleFailure(token, (err && err.message) || "Không thể kết nối máy chủ. Vui lòng thử lại.");
       } finally {
         isBusy = false;
-        // Chống kẹt: nếu vẫn còn trạng thái đang tải thì chuyển sang thông báo lỗi
         if (els.stage.querySelector(".loader")) {
           handleFailure(token, "Đã xảy ra lỗi không xác định. Vui lòng thử lại.");
         }
@@ -1028,13 +1072,12 @@
     }
 
     function initTokenPage() {
-      startPetals();
+      startSnow();
 
       const params = new URLSearchParams(window.location.search);
       const urlToken = (params.get("token") || "").trim();
       const urlUid = (params.get("uid") || "").trim();
 
-      // Không có token trên URL (F5 sau khi đã nhận key) -> hiển thị Key đã khóa trong ngày
       if (!urlToken) {
         const locked = readLockedRecord();
         if (locked) {
