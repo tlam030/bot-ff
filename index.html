@@ -456,12 +456,12 @@
             </span>
           </a>
 
-          <a href="https://t.me/bufflike_ff" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-amber-100/85 hover:bg-red-950/80 transition">
+          <a href="https://t.me/tlzchat" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-amber-100/85 hover:bg-red-950/80 transition">
             <span class="flex items-center gap-2.5">
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#facc15">
                 <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
               </svg>
-              <span>Telegram Bot Like</span>
+              <span>Telegram @tlzchat</span>
             </span>
           </a>
 
@@ -608,7 +608,7 @@
             <span>THÔNG BÁO &amp; LƯU Ý NĂM MỚI:</span>
           </div>
           <p>• Thời gian hoạt động: <b>09:00 - 23:00</b>.</p>
-          <p>• Mỗi ngày buff tối đa <b>200 like / UID</b> (sau khi hoàn tất sẽ chuyển sang MAX LƯỢT TRONG NGÀY).</p>
+          <p>• Mỗi ngày buff tối đa <b>200 like / UID</b>.</p>
           <p>• Buff bên khác rồi buff thêm bên đây không được cộng thêm.</p>
           <p>• Không fake VPN để vượt link, vi phạm sẽ bị hạn chế.</p>
 
@@ -719,7 +719,7 @@
             <p>• Vượt tuần tự từng link trong ngày (tối đa <b>7 / 7 link</b>), không nhảy cóc.</p>
             <p>• Không bật VPN, Proxy hoặc trình duyệt/tiện ích chặn chuyển hướng.</p>
             <p>• Hoàn tất trang rút gọn để hệ thống tự đá về trang và cộng Xu trực tiếp.</p>
-            <p>• Xoá dữ liệu hay xoá cookie là mất tất cả tránh gian lận buff xu.</p>
+            <p>• Tiến độ vượt link sẽ tự động làm mới vào ngày hôm sau.</p>
           </div>
         </div>
 
@@ -957,10 +957,10 @@
       </div>
       <div class="text-xs text-amber-100/90 space-y-2 leading-relaxed">
         <p>• Chào mừng Xuân Bính Ngọ 2027 trên <b>BUFFLIKEFF.SITE</b>.</p>
-        <p>• Khi bấm Buff Like sẽ chuyển sang <b>MAX LƯỢT TRONG NGÀY</b> và lưu bền vững theo ngày.</p>
+        <p>• Mỗi ngày có thể buff tối đa <b>200 like / UID</b>.</p>
         <p>• Vượt chuỗi <b>7 link rút gọn</b> trong mục <b>Nạp Game Topup</b> để tích Xu và tạo đơn nạp game.</p>
         <p>• Mở <b>Hái Lộc Đầu Năm</b> (1 lượt miễn phí + 3 link nhận thêm lượt) và <b>Đố Vui Free Fire</b> mỗi ngày.</p>
-        <p>• Hỗ trợ nhanh qua TikTok <b>@hvpcutis1tg</b>.</p>
+        <p>• Hỗ trợ nhanh qua Telegram <b>@tlzproject</b>.</p>
       </div>
       <button type="button" onclick="closeModal('noticeModal')" class="btn-gold-shimmer w-full py-2.5 rounded-xl text-red-950 font-black text-xs uppercase cursor-pointer">
         Đóng Thông Báo
@@ -1119,7 +1119,11 @@
 
     // ==================== TIỆN ÍCH CHUNG ====================
     function getTodayKey() {
-      return new Date().toISOString().slice(0, 10);
+      const now = new Date();
+      const vnOffset = 7 * 60;
+      const localOffset = now.getTimezoneOffset();
+      const vnTime = new Date(now.getTime() + (vnOffset + localOffset) * 60000);
+      return vnTime.toISOString().slice(0, 10);
     }
 
     let toastTimer = null;
@@ -1358,35 +1362,14 @@
     const bannedMessage = "Không được phép buff like vì tài khoản này nằm trong danh sách hạn chế!";
     let isBuffRunning = false;
 
-    function isBuffMaxedToday() {
-      const today = getTodayKey();
-      return localStorage.getItem("tlz_buff_maxed_date_2027") === today;
-    }
-
-    function markBuffMaxedToday() {
-      localStorage.setItem("tlz_buff_maxed_date_2027", getTodayKey());
-    }
-
     function syncBuffHomeUI() {
+      // Xóa cờ khóa max lượt cũ nếu còn lưu trong trình duyệt
+      localStorage.removeItem("tlz_buff_maxed_date_2027");
+
       const tagEl = document.getElementById("buffHeaderStatusTag");
       const btnEl = document.getElementById("submitBuffBtn");
-      const msgEl = document.getElementById("homeStatusMsg");
 
-      if (isBuffMaxedToday()) {
-        if (tagEl) {
-          tagEl.textContent = "MAX LƯỢT NGÀY";
-          tagEl.className = "px-2.5 py-1 rounded-full text-[10px] font-black bg-red-900/90 text-red-200 border border-red-400/50";
-        }
-        if (btnEl) {
-          btnEl.disabled = true;
-          btnEl.textContent = "MAX LƯỢT TRONG NGÀY";
-          btnEl.className = "w-full py-3.5 px-4 rounded-xl bg-red-950/90 border border-red-500/60 text-red-300 font-black text-xs sm:text-sm tracking-wide uppercase opacity-75 cursor-not-allowed";
-        }
-        if (msgEl) {
-          msgEl.style.color = "#fca5a5";
-          msgEl.textContent = "MAX LƯỢT TRONG NGÀY";
-        }
-      } else if (!isBuffRunning) {
+      if (!isBuffRunning) {
         if (tagEl) {
           tagEl.textContent = "SẴN SÀNG";
           tagEl.className = "px-2.5 py-1 rounded-full text-[10px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/50";
@@ -1406,7 +1389,7 @@
 
     function isUidBlocked(uid) {
       if (/^\d{5,12}$/.test(uid)) {
-        if (/^(\d) +$/.test(uid) || uid.startsWith("0")) return true;
+        if (/^(\d)+$/.test(uid) || uid.startsWith("0")) return true;
       }
       const prefix = parseInt(uid.substring(0, 4), 10);
       if (prefix >= 1889 && prefix <= 1900) return true;
@@ -1462,11 +1445,6 @@
 
     async function startBuffCountdown() {
       playClickSound();
-      if (isBuffMaxedToday()) {
-        syncBuffHomeUI();
-        showToast("Hôm nay đã MAX LƯỢT TRONG NGÀY! Vui lòng quay lại vào ngày mai.");
-        return;
-      }
       if (isBuffRunning) return;
 
       const uid = document.getElementById("uidInput").value.trim();
@@ -1525,10 +1503,9 @@
           localStorage.removeItem("tiz_last_key");
           document.getElementById("keyInput").value = "";
 
-          markBuffMaxedToday();
           playMoneyReceivedSound();
 
-          const successMessage = data.message || `Buff like thành công cho UID ${uid} Lệnh đang được duyệt đợi 15 phút!`;
+          const successMessage = data.message || `Buff like thành công cho UID ${uid} (+200 like)!`;
           addHistoryEntry(uid, successMessage);
           syncBuffHomeUI();
 
