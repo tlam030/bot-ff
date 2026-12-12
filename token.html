@@ -623,6 +623,18 @@
     const CURRENT_UID_STORAGE = "tiz_current_uid";
     const SOUND_STORAGE = "tlz_sound_xmas";
 
+    const ALLOWED_REFERRER_DOMAINS = [
+      "link4m.com",
+      "link4m.co",
+      "link4m.net",
+      "gtraffic.io",
+      "trafficso1.com",
+      "2ktraffic.com",
+      "azlink.io",
+      "layma.net",
+      "yeumoney.com"
+    ];
+
     const ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
     const ICON_HOME = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>';
     const ICON_WARN = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L2 21h20L12 3z"/><path d="M12 10v5M12 18h.01"/></svg>';
@@ -641,6 +653,7 @@
     let isBusy = false;
     let lastToken = "";
     let lastUid = "";
+    let lastRef = "";
     let redirectTimer = null;
     let stepTimers = [];
     let toastTimer = null;
@@ -688,6 +701,17 @@
 
     function homeUrl(key) {
       return HOME_URL + "?key=" + encodeURIComponent(key);
+    }
+
+    function isValidReferrer(refUrl) {
+      const ref = String(refUrl || "").trim();
+      if (!ref) return false;
+      try {
+        const host = new URL(ref).hostname.toLowerCase().replace(/^www\./, "");
+        return ALLOWED_REFERRER_DOMAINS.some((d) => host === d || host.endsWith("." + d));
+      } catch (e) {
+        return false;
+      }
     }
 
     /* ==================== TIỆN ÍCH ==================== */
@@ -792,11 +816,11 @@
 
     /* Giai điệu Jingle Bells ngắn khi nhận Key thành công */
     function playSuccess() {
-      playTone(659.25, 0.11, "triangle", 0.14, 0.00); // E5
-      playTone(659.25, 0.11, "triangle", 0.14, 0.13); // E5
-      playTone(659.25, 0.20, "triangle", 0.15, 0.26); // E5
-      playTone(783.99, 0.12, "triangle", 0.14, 0.48); // G5
-      playTone(1046.50, 0.26, "triangle", 0.15, 0.62); // C6
+      playTone(659.25, 0.11, "triangle", 0.14, 0.00);
+      playTone(659.25, 0.11, "triangle", 0.14, 0.13);
+      playTone(659.25, 0.20, "triangle", 0.15, 0.26);
+      playTone(783.99, 0.12, "triangle", 0.14, 0.48);
+      playTone(1046.50, 0.26, "triangle", 0.15, 0.62);
     }
 
     function startSnow() {
@@ -997,19 +1021,19 @@
       if (canRetry) {
         $("retryBtn").addEventListener("click", () => {
           playClick();
-          requestKey(lastToken, lastUid);
+          requestKey(lastToken, lastUid, lastRef);
         });
       }
       playTone(260, 0.14, "sawtooth", 0.09, 0);
     }
 
-    function handleFailure(token, message) {
+    function handleFailure(token, message, canRetry) {
       const locked = readLockedRecord();
       if (locked && locked.token === token) {
         showKey(locked.key, locked.uid, { restored: true });
         return;
       }
-      showError(message, Boolean(token));
+      showError(message, Boolean(canRetry && token));
     }
 
     async function onCopyClick() {
@@ -1035,11 +1059,12 @@
     }
 
     /* ==================== LUỒNG CHÍNH ==================== */
-    async function requestKey(token, uid) {
+    async function requestKey(token, uid, ref) {
       if (isBusy) return;
       isBusy = true;
       lastToken = token;
       lastUid = uid;
+      lastRef = ref;
       renderUid(uid);
       setBusyUI();
 
@@ -1047,7 +1072,8 @@
         const url = API_URL
           + "?action=generate_key"
           + "&token=" + encodeURIComponent(token)
-          + "&uid=" + encodeURIComponent(uid);
+          + "&uid=" + encodeURIComponent(uid)
+          + "&ref=" + encodeURIComponent(ref);
 
         const data = await apiGet(url);
 
@@ -1062,11 +1088,13 @@
           throw new Error((data && data.message) || "Không nhận được Key từ máy chủ.");
         }
       } catch (err) {
-        handleFailure(token, (err && err.message) || "Không thể kết nối máy chủ. Vui lòng thử lại.");
+        const msg = (err && err.message) || "Không thể kết nối máy chủ. Vui lòng thử lại.";
+        const canRetry = /quá nhanh|phản hồi quá lâu|kết nối/i.test(msg);
+        handleFailure(token, msg, canRetry);
       } finally {
         isBusy = false;
         if (els.stage.querySelector(".loader")) {
-          handleFailure(token, "Đã xảy ra lỗi không xác định. Vui lòng thử lại.");
+          handleFailure(token, "Đã xảy ra lỗi không xác định. Vui lòng thử lại.", true);
         }
       }
     }
@@ -1077,6 +1105,7 @@
       const params = new URLSearchParams(window.location.search);
       const urlToken = (params.get("token") || "").trim();
       const urlUid = (params.get("uid") || "").trim();
+      const ref = (document.referrer || "").trim();
 
       if (!urlToken) {
         const locked = readLockedRecord();
@@ -1094,7 +1123,12 @@
         return;
       }
 
-      requestKey(token, uid);
+      if (!isValidReferrer(ref)) {
+        showError("Bạn đã mở trực tiếp trang nhận Key mà chưa vượt qua link rút gọn. Vui lòng quay lại trang chủ và vượt đủ 3 link.", false);
+        return;
+      }
+
+      requestKey(token, uid, ref);
     }
 
     document.addEventListener("DOMContentLoaded", initTokenPage);
