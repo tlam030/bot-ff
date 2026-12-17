@@ -277,6 +277,23 @@
       gap: 12px;
     }
 
+    .shortlink-box {
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(5, 14, 20, 0.9);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--ice-1);
+    }
+
+    .shortlink-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--gold-1);
+      margin-bottom: 6px;
+    }
+
     .key-label {
       text-align: center;
       font-size: 11px;
@@ -571,15 +588,15 @@
       <ol class="steps" id="steps" aria-label="Tiến trình">
         <li class="step">
           <span class="dot"><b>1</b><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
-          <span class="lbl">Token</span>
+          <span class="lbl">Link 1/3</span>
         </li>
         <li class="step">
           <span class="dot"><b>2</b><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
-          <span class="lbl">Xác Thực</span>
+          <span class="lbl">Link 2/3</span>
         </li>
         <li class="step">
           <span class="dot"><b>3</b><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
-          <span class="lbl">Nhận Quà</span>
+          <span class="lbl">Link 3 &amp; Key</span>
         </li>
       </ol>
 
@@ -593,7 +610,7 @@
       </a>
     </section>
 
-    <p class="foot">Không spam yêu cầu • Mỗi Key chỉ dùng được 1 lần</p>
+    <p class="foot">Không spam yêu cầu • Vượt đủ 3 link rút gọn • Mỗi Key dùng 1 lần</p>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -601,9 +618,17 @@
   <script>
     const API_URL = "/api/proxy";
     const HOME_URL = "https://bufflikeff.site/";
+    const SHORTLINK_URL = "https://bufflikeff.site/token.html";
+    const REQUIRED_SHORTLINKS = 3;
     const REQUEST_TIMEOUT_MS = 45000;
     const AUTO_REDIRECT_SECONDS = 3;
     const KEY_PATTERN = /^TLZ-[A-Z0-9-]{4,30}$/;
+
+    const SHORTLINK_APIS = {
+      1: "https://link4m.co/st?api=69477252020111717c5cd887&url=",
+      2: "https://gtraffic.io/st?apikey=9f06caed4f024ed5923c09121f85f6f5&url=",
+      3: "https://trafficso1.com/st?apikey=c2459151302144c29338f85aae312c2d&url="
+    };
 
     const LOCKED_KEY_STORAGE = "tlz_locked_key_2026_xmas";
     const LAST_KEY_STORAGE = "tiz_last_key";
@@ -677,6 +702,13 @@
       return HOME_URL + "?key=" + encodeURIComponent(key);
     }
 
+    function buildShortlinkUrl(token, step) {
+      const apiPrefix = SHORTLINK_APIS[step] || SHORTLINK_APIS[1];
+      const sep = SHORTLINK_URL.indexOf("?") >= 0 ? "&" : "?";
+      const callbackUrl = `${SHORTLINK_URL}${sep}token=${encodeURIComponent(token)}&sl_step=${step}`;
+      return apiPrefix + encodeURIComponent(callbackUrl);
+    }
+
     function escapeHtml(str) {
       return String(str)
         .replace(/&/g, "&amp;")
@@ -714,7 +746,7 @@
       stepTimers = [];
     }
 
-    function setSteps(state) {
+    function setSteps(state, completedCount) {
       stepTimers.forEach(clearTimeout);
       stepTimers = [];
       const items = Array.from(els.steps.querySelectorAll(".step"));
@@ -722,6 +754,12 @@
 
       if (state === "done") {
         items.forEach((s) => s.classList.add("done"));
+      } else if (state === "progress") {
+        const done = Math.max(0, Math.min(REQUIRED_SHORTLINKS, Number(completedCount || 0)));
+        items.forEach((s, idx) => {
+          if (idx < done) s.classList.add("done");
+          else if (idx === done) s.classList.add("active");
+        });
       } else if (state === "loading") {
         items.forEach((s, i) => {
           stepTimers.push(setTimeout(() => s.classList.add("active"), i * 450));
@@ -863,21 +901,71 @@
       }
     }
 
-    function setBusyUI() {
+    async function apiPost(payload) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          cache: "no-store",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify(payload),
+          signal: controller.signal
+        });
+        const text = await res.text();
+        try {
+          return JSON.parse(text);
+        } catch (parseErr) {
+          throw new Error("Máy chủ trả về dữ liệu không hợp lệ. Vui lòng thử lại sau ít phút.");
+        }
+      } catch (err) {
+        if (err && err.name === "AbortError") {
+          throw new Error("Máy chủ phản hồi quá lâu. Vui lòng thử lại.");
+        }
+        throw err;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function setBusyUI(message) {
       els.card.classList.remove("is-success");
-      els.title.textContent = "Đang Nhận Key";
-      setStatus("Đang xác minh token và cấp Key cho bạn...", "loading");
+      els.title.textContent = "Đang Xác Thực";
+      setStatus(message || "Đang kiểm tra link rút gọn và cấp Key...", "loading");
       setSteps("loading");
       els.stage.innerHTML = `
         <div class="loader">
           <span class="ring" aria-hidden="true"></span>
           <div>
             <div class="loader-title">Vui lòng không đóng trang</div>
-            <div class="loader-sub">Hệ thống đang kiểm tra token phiên của bạn</div>
+            <div class="loader-sub">Hệ thống đang xác thực tiến độ 3 link rút gọn</div>
           </div>
         </div>
         <div class="skeleton"></div>
         <div class="skeleton short"></div>
+      `;
+    }
+
+    function showShortlinkPrompt(token, uid, completedSteps, nextStep, nextShortlinkUrl, customNote) {
+      clearTimers();
+      const safeStep = Math.min(Math.max(Number(nextStep || (completedSteps + 1)), 1), REQUIRED_SHORTLINKS);
+      const targetUrl = nextShortlinkUrl || buildShortlinkUrl(token, safeStep);
+
+      els.card.classList.remove("is-success");
+      els.title.textContent = `Vượt Link ${safeStep}/${REQUIRED_SHORTLINKS}`;
+      setStatus(`Đã hoàn tất ${completedSteps}/${REQUIRED_SHORTLINKS} link rút gọn.`, "loading");
+      setSteps("progress", completedSteps);
+      renderUid(uid);
+
+      els.stage.innerHTML = `
+        <div class="shortlink-box">
+          <div class="shortlink-title">Chặng link rút gọn ${safeStep} / ${REQUIRED_SHORTLINKS}</div>
+          <p style="margin:0;">${escapeHtml(customNote || `Bấm nút bên dưới để mở link rút gọn chặng ${safeStep}/${REQUIRED_SHORTLINKS} và quay lại hoàn tất xác thực.`)}</p>
+        </div>
+        <a class="btn btn-xmas-red" href="${escapeHtml(targetUrl)}">Mở Link Rút Gọn Chặng ${safeStep}/${REQUIRED_SHORTLINKS}</a>
       `;
     }
 
@@ -979,7 +1067,7 @@
       if (canRetry) {
         $("retryBtn").addEventListener("click", () => {
           playClick();
-          requestKey(lastToken, lastUid);
+          runFlow(lastToken, lastUid, 0);
         });
       }
       playTone(260, 0.14, "sawtooth", 0.09, 0);
@@ -1017,6 +1105,34 @@
     }
 
     async function requestKey(token, uid) {
+      const url = API_URL
+        + "?action=generate_key"
+        + "&token=" + encodeURIComponent(token)
+        + "&uid=" + encodeURIComponent(uid);
+
+      const data = await apiGet(url);
+
+      if (data && data.status === "success" && KEY_PATTERN.test(String(data.key || "").trim().toUpperCase())) {
+        const key = String(data.key).trim().toUpperCase();
+        const finalUid = String(data.uid || uid || "");
+        saveLockedKey(key, token, finalUid);
+        storageRemove(PENDING_TOKEN_STORAGE);
+        cleanAddressBar();
+        showKey(key, finalUid);
+        return;
+      }
+
+      if (data && data.code === "SHORTLINK_INCOMPLETE") {
+        const done = Number(data.completedSteps || 0);
+        const nextStep = Number(data.nextStep || (done + 1));
+        showShortlinkPrompt(token, uid, done, nextStep, data.nextShortlinkUrl, data.message);
+        return;
+      }
+
+      throw new Error((data && data.message) || "Không nhận được Key từ máy chủ.");
+    }
+
+    async function runFlow(token, uid, slStep) {
       if (isBusy) return;
       isBusy = true;
       lastToken = token;
@@ -1025,23 +1141,35 @@
       setBusyUI();
 
       try {
-        const url = API_URL
-          + "?action=generate_key"
-          + "&token=" + encodeURIComponent(token)
-          + "&uid=" + encodeURIComponent(uid);
+        if (slStep >= 1 && slStep <= REQUIRED_SHORTLINKS) {
+          const verifyRes = await apiPost({
+            action: "verify_shortlink_step",
+            token: token,
+            uid: uid,
+            step: slStep
+          });
 
-        const data = await apiGet(url);
+          if (!verifyRes || verifyRes.status !== "success") {
+            throw new Error((verifyRes && verifyRes.message) || `Chưa xác nhận được link rút gọn chặng ${slStep}.`);
+          }
 
-        if (data && data.status === "success" && KEY_PATTERN.test(String(data.key || "").trim().toUpperCase())) {
-          const key = String(data.key).trim().toUpperCase();
-          const finalUid = String(data.uid || uid || "");
-          saveLockedKey(key, token, finalUid);
-          storageRemove(PENDING_TOKEN_STORAGE);
           cleanAddressBar();
-          showKey(key, finalUid);
-        } else {
-          throw new Error((data && data.message) || "Không nhận được Key từ máy chủ.");
+          const doneSteps = Number(verifyRes.completedSteps || slStep);
+          if (!verifyRes.completedAll && doneSteps < REQUIRED_SHORTLINKS) {
+            const nextStep = Number(verifyRes.nextStep || (doneSteps + 1));
+            showShortlinkPrompt(
+              token,
+              uid,
+              doneSteps,
+              nextStep,
+              verifyRes.nextShortlinkUrl,
+              verifyRes.message
+            );
+            return;
+          }
         }
+
+        await requestKey(token, uid);
       } catch (err) {
         const msg = (err && err.message) || "Không thể kết nối máy chủ. Vui lòng thử lại.";
         const canRetry = /quá nhanh|phản hồi quá lâu|kết nối/i.test(msg);
@@ -1060,8 +1188,9 @@
       const params = new URLSearchParams(window.location.search);
       const urlToken = (params.get("token") || "").trim();
       const urlUid = (params.get("uid") || "").trim();
+      const slStep = Number(params.get("sl_step") || 0);
 
-      if (!urlToken) {
+      if (!urlToken && !slStep) {
         const locked = readLockedRecord();
         if (locked) {
           showKey(locked.key, locked.uid, { restored: true });
@@ -1072,12 +1201,16 @@
       const token = urlToken || storageGet(PENDING_TOKEN_STORAGE).trim();
       const uid = urlUid || storageGet(CURRENT_UID_STORAGE).trim();
 
+      if (token) {
+        storageSet(PENDING_TOKEN_STORAGE, token);
+      }
+
       if (!token) {
         showError("Thiếu token xác thực hoặc phiên lấy Key đã hết hạn. Vui lòng quay lại trang chủ và bấm Lấy Key lại.", false);
         return;
       }
 
-      requestKey(token, uid);
+      runFlow(token, uid, slStep);
     }
 
     document.addEventListener("DOMContentLoaded", initTokenPage);

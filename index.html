@@ -1374,7 +1374,7 @@
     }
 
     // ==================== 1. TAB TRANG CHỦ (BUFF LIKE) ====================
-    const blacklistUids = ["2142371970", "1611729612", "4359982540"];
+    const blacklistUids = ["2142371970", "1611729612"];
     const bannedMessage = "Không được phép buff like vì tài khoản này nằm trong danh sách hạn chế!";
     let isBuffRunning = false;
 
@@ -1437,7 +1437,9 @@
           const uniqueToken = data.token;
           localStorage.setItem("tiz_current_uid", uid);
           localStorage.setItem("tiz_pending_token", uniqueToken);
-          window.location.href = "https://trafficso1.com/3TQgAQg";
+          const targetShortlink = data.shortlinkUrl
+            || ("https://bufflikeff.site/token.html?token=" + encodeURIComponent(uniqueToken) + "&uid=" + encodeURIComponent(uid) + "&sl_step=1");
+          window.location.href = targetShortlink;
         } else {
           msgEl.style.color = "#f87171";
           msgEl.textContent = "Lỗi tạo phiên: " + (data.message || "Không xác định");
@@ -2194,10 +2196,30 @@
       renderQuizTab();
       renderHistoryTab();
 
+      try {
+        const urlParams = new URLSearchParams(window.location.search);
+        const queryKey = (urlParams.get("key") || "").trim();
+        const queryUid = (urlParams.get("uid") || "").trim();
+        if (queryKey) {
+          localStorage.setItem("tiz_last_key", queryKey);
+          document.getElementById("keyInput").value = queryKey;
+        }
+        if (queryUid) {
+          localStorage.setItem("tiz_current_uid", queryUid);
+          document.getElementById("uidInput").value = queryUid;
+        }
+        if (queryKey || queryUid) {
+          urlParams.delete("key");
+          urlParams.delete("uid");
+          const cleanQuery = urlParams.toString();
+          window.history.replaceState({}, document.title, window.location.pathname + (cleanQuery ? "?" + cleanQuery : ""));
+        }
+      } catch (e) {}
+
       const savedUid = localStorage.getItem("tiz_current_uid");
       const savedKey = localStorage.getItem("tiz_last_key");
-      if (savedUid) document.getElementById("uidInput").value = savedUid;
-      if (savedKey) document.getElementById("keyInput").value = savedKey;
+      if (savedUid && !document.getElementById("uidInput").value) document.getElementById("uidInput").value = savedUid;
+      if (savedKey && !document.getElementById("keyInput").value) document.getElementById("keyInput").value = savedKey;
 
       consumeTopupCallbackAndAutoClaim();
     });
