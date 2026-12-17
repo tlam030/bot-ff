@@ -67,7 +67,6 @@
       align-items: center;
     }
 
-    /* Chuông & lá thông Giáng Sinh */
     .xmas-ornament {
       width: 82px;
       height: auto;
@@ -115,7 +114,6 @@
         inset 0 1px 0 rgba(254, 240, 138, 0.3);
     }
 
-    /* Dải đèn nhấp nháy Giáng Sinh trên đỉnh thẻ */
     .garland {
       display: flex;
       justify-content: center;
@@ -179,7 +177,6 @@
     .status.err { color: var(--err); }
     .status.loading { color: var(--ice-2); }
 
-    /* Thanh tiến trình 3 link -> nhận key */
     .steps {
       list-style: none;
       margin: 0 0 16px;
@@ -479,7 +476,6 @@
       transform: translate(-50%, 0);
     }
 
-    /* Tuyết rơi */
     .snowflake {
       position: fixed;
       top: -16px;
@@ -536,7 +532,6 @@
 
   <div class="wrap">
     <div aria-hidden="true">
-      <!-- Chuông vàng & lá nhựa ruồi Giáng Sinh -->
       <svg class="xmas-ornament" viewBox="0 0 90 88" fill="none">
         <defs>
           <linearGradient id="bellGold" x1="0" y1="0" x2="1" y2="1">
@@ -546,14 +541,11 @@
           </linearGradient>
         </defs>
         <line x1="45" y1="0" x2="45" y2="14" stroke="#facc15" stroke-width="2"/>
-        <!-- Lá nhựa ruồi -->
         <path d="M45 20 C 32 10, 18 14, 16 24 C 24 26, 33 27, 45 20 Z" fill="#16a34a" stroke="#4ade80" stroke-width="1"/>
         <path d="M45 20 C 58 10, 72 14, 74 24 C 66 26, 57 27, 45 20 Z" fill="#15803d" stroke="#4ade80" stroke-width="1"/>
-        <!-- Chuông vàng -->
         <path d="M45 22 C 30 22, 24 38, 20 56 L 70 56 C 66 38, 60 22, 45 22 Z" fill="url(#bellGold)" stroke="#fef08a" stroke-width="1.4"/>
         <ellipse cx="45" cy="56" rx="25" ry="5" fill="#b45309"/>
         <circle cx="45" cy="61" r="5" fill="#fde047"/>
-        <!-- Nơ đỏ & quả mọng -->
         <circle cx="45" cy="20" r="4" fill="#ef4444"/>
         <circle cx="39" cy="23" r="3" fill="#dc2626"/>
         <circle cx="51" cy="23" r="3" fill="#dc2626"/>
@@ -579,18 +571,14 @@
       <ol class="steps" id="steps" aria-label="Tiến trình">
         <li class="step">
           <span class="dot"><b>1</b><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
-          <span class="lbl">Link 1</span>
+          <span class="lbl">Token</span>
         </li>
         <li class="step">
           <span class="dot"><b>2</b><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
-          <span class="lbl">Link 2</span>
+          <span class="lbl">Xác Thực</span>
         </li>
         <li class="step">
           <span class="dot"><b>3</b><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
-          <span class="lbl">Link 3</span>
-        </li>
-        <li class="step">
-          <span class="dot"><b>4</b><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
           <span class="lbl">Nhận Quà</span>
         </li>
       </ol>
@@ -605,7 +593,7 @@
       </a>
     </section>
 
-    <p class="foot">Không fake VPN khi vượt link • Mỗi Key chỉ dùng được 1 lần</p>
+    <p class="foot">Không spam yêu cầu • Mỗi Key chỉ dùng được 1 lần</p>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -622,18 +610,6 @@
     const PENDING_TOKEN_STORAGE = "tiz_pending_token";
     const CURRENT_UID_STORAGE = "tiz_current_uid";
     const SOUND_STORAGE = "tlz_sound_xmas";
-
-    const ALLOWED_REFERRER_DOMAINS = [
-      "link4m.com",
-      "link4m.co",
-      "link4m.net",
-      "gtraffic.io",
-      "trafficso1.com",
-      "2ktraffic.com",
-      "azlink.io",
-      "layma.net",
-      "yeumoney.com"
-    ];
 
     const ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
     const ICON_HOME = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>';
@@ -653,13 +629,11 @@
     let isBusy = false;
     let lastToken = "";
     let lastUid = "";
-    let lastRef = "";
     let redirectTimer = null;
     let stepTimers = [];
     let toastTimer = null;
     let audioCtx = null;
 
-    /* ==================== STORAGE AN TOÀN ==================== */
     function storageGet(k) {
       try { return localStorage.getItem(k) || ""; } catch (e) { return ""; }
     }
@@ -703,18 +677,6 @@
       return HOME_URL + "?key=" + encodeURIComponent(key);
     }
 
-    function isValidReferrer(refUrl) {
-      const ref = String(refUrl || "").trim();
-      if (!ref) return false;
-      try {
-        const host = new URL(ref).hostname.toLowerCase().replace(/^www\./, "");
-        return ALLOWED_REFERRER_DOMAINS.some((d) => host === d || host.endsWith("." + d));
-      } catch (e) {
-        return false;
-      }
-    }
-
-    /* ==================== TIỆN ÍCH ==================== */
     function escapeHtml(str) {
       return String(str)
         .replace(/&/g, "&amp;")
@@ -773,7 +735,6 @@
       } catch (e) {}
     }
 
-    /* ==================== ÂM THANH & HIỆU ỨNG ==================== */
     function soundEnabled() {
       return storageGet(SOUND_STORAGE) !== "0";
     }
@@ -814,7 +775,6 @@
       playTone(740, 0.05, "sine", 0.08, 0);
     }
 
-    /* Giai điệu Jingle Bells ngắn khi nhận Key thành công */
     function playSuccess() {
       playTone(659.25, 0.11, "triangle", 0.14, 0.00);
       playTone(659.25, 0.11, "triangle", 0.14, 0.13);
@@ -877,7 +837,6 @@
       }
     }
 
-    /* ==================== GỌI API (timeout + JSON an toàn) ==================== */
     async function apiGet(url) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
@@ -904,18 +863,17 @@
       }
     }
 
-    /* ==================== GIAO DIỆN TRẠNG THÁI ==================== */
     function setBusyUI() {
       els.card.classList.remove("is-success");
       els.title.textContent = "Đang Nhận Key";
-      setStatus("Đang xác minh phiên và gói quà Key cho bạn...", "loading");
+      setStatus("Đang xác minh token và cấp Key cho bạn...", "loading");
       setSteps("loading");
       els.stage.innerHTML = `
         <div class="loader">
           <span class="ring" aria-hidden="true"></span>
           <div>
             <div class="loader-title">Vui lòng không đóng trang</div>
-            <div class="loader-sub">Hệ thống đang kiểm tra 3 link bạn vừa vượt</div>
+            <div class="loader-sub">Hệ thống đang kiểm tra token phiên của bạn</div>
           </div>
         </div>
         <div class="skeleton"></div>
@@ -1021,7 +979,7 @@
       if (canRetry) {
         $("retryBtn").addEventListener("click", () => {
           playClick();
-          requestKey(lastToken, lastUid, lastRef);
+          requestKey(lastToken, lastUid);
         });
       }
       playTone(260, 0.14, "sawtooth", 0.09, 0);
@@ -1058,13 +1016,11 @@
       }
     }
 
-    /* ==================== LUỒNG CHÍNH ==================== */
-    async function requestKey(token, uid, ref) {
+    async function requestKey(token, uid) {
       if (isBusy) return;
       isBusy = true;
       lastToken = token;
       lastUid = uid;
-      lastRef = ref;
       renderUid(uid);
       setBusyUI();
 
@@ -1072,8 +1028,7 @@
         const url = API_URL
           + "?action=generate_key"
           + "&token=" + encodeURIComponent(token)
-          + "&uid=" + encodeURIComponent(uid)
-          + "&ref=" + encodeURIComponent(ref);
+          + "&uid=" + encodeURIComponent(uid);
 
         const data = await apiGet(url);
 
@@ -1105,7 +1060,6 @@
       const params = new URLSearchParams(window.location.search);
       const urlToken = (params.get("token") || "").trim();
       const urlUid = (params.get("uid") || "").trim();
-      const ref = (document.referrer || "").trim();
 
       if (!urlToken) {
         const locked = readLockedRecord();
@@ -1119,16 +1073,11 @@
       const uid = urlUid || storageGet(CURRENT_UID_STORAGE).trim();
 
       if (!token) {
-        showError("Bạn chưa vượt đủ 3 link hoặc phiên lấy Key đã hết hạn. Vui lòng quay lại trang chủ và bấm Lấy Key lại.", false);
+        showError("Thiếu token xác thực hoặc phiên lấy Key đã hết hạn. Vui lòng quay lại trang chủ và bấm Lấy Key lại.", false);
         return;
       }
 
-      if (!isValidReferrer(ref)) {
-        showError("Bạn đã mở trực tiếp trang nhận Key mà chưa vượt qua link rút gọn. Vui lòng quay lại trang chủ và vượt đủ 3 link.", false);
-        return;
-      }
-
-      requestKey(token, uid, ref);
+      requestKey(token, uid);
     }
 
     document.addEventListener("DOMContentLoaded", initTokenPage);
