@@ -1435,11 +1435,17 @@
 
         if (data.status === "success") {
           const uniqueToken = data.token;
+          const customShortlinks = {
+            1: "https://link4m.org/qM5ldI",
+            2: "https://bbmkts.com/go/oko3x",
+            3: "https://link4m.net/qJvNie"
+          };
           localStorage.setItem("tiz_current_uid", uid);
           localStorage.setItem("tiz_pending_token", uniqueToken);
-          const targetShortlink = data.shortlinkUrl
-            || ("https://bufflikeff.site/token.html?token=" + encodeURIComponent(uniqueToken) + "&uid=" + encodeURIComponent(uid) + "&sl_step=1");
-          window.location.href = targetShortlink;
+          localStorage.setItem("tlz_shortlinks", JSON.stringify(customShortlinks));
+          localStorage.setItem("tlz_flow_start_at", String(Date.now()));
+          localStorage.setItem("tlz_expected_step", "1");
+          window.location.href = customShortlinks[1];
         } else {
           msgEl.style.color = "#f87171";
           msgEl.textContent = "Lỗi tạo phiên: " + (data.message || "Không xác định");

@@ -624,16 +624,20 @@
     const AUTO_REDIRECT_SECONDS = 3;
     const KEY_PATTERN = /^TLZ-[A-Z0-9-]{4,30}$/;
 
-    const SHORTLINK_APIS = {
-      1: "https://link4m.co/st?api=69477252020111717c5cd887&url=",
-      2: "https://gtraffic.io/st?apikey=9f06caed4f024ed5923c09121f85f6f5&url=",
-      3: "https://trafficso1.com/st?apikey=c2459151302144c29338f85aae312c2d&url="
+    const DEFAULT_SHORTLINKS = {
+      1: "https://link4m.org/qM5ldI",
+      2: "https://bbmkts.com/go/oko3x",
+      3: "https://link4m.net/qJvNie"
     };
+    const MIN_TOTAL_FLOW_SEC = 60;
 
     const LOCKED_KEY_STORAGE = "tlz_locked_key_2026_xmas";
     const LAST_KEY_STORAGE = "tiz_last_key";
     const PENDING_TOKEN_STORAGE = "tiz_pending_token";
     const CURRENT_UID_STORAGE = "tiz_current_uid";
+    const FLOW_LINKS_STORAGE = "tlz_shortlinks";
+    const FLOW_START_STORAGE = "tlz_flow_start_at";
+    const FLOW_EXPECTED_STEP_STORAGE = "tlz_expected_step";
     const SOUND_STORAGE = "tlz_sound_xmas";
 
     const ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
@@ -702,11 +706,29 @@
       return HOME_URL + "?key=" + encodeURIComponent(key);
     }
 
+    function getConfiguredShortlinks() {
+      try {
+        const raw = JSON.parse(storageGet(FLOW_LINKS_STORAGE) || "{}");
+        return {
+          1: (raw && raw[1]) || DEFAULT_SHORTLINKS[1],
+          2: (raw && raw[2]) || DEFAULT_SHORTLINKS[2],
+          3: (raw && raw[3]) || DEFAULT_SHORTLINKS[3]
+        };
+      } catch (e) {
+        return DEFAULT_SHORTLINKS;
+      }
+    }
+
     function buildShortlinkUrl(token, step) {
-      const apiPrefix = SHORTLINK_APIS[step] || SHORTLINK_APIS[1];
-      const sep = SHORTLINK_URL.indexOf("?") >= 0 ? "&" : "?";
-      const callbackUrl = `${SHORTLINK_URL}${sep}token=${encodeURIComponent(token)}&sl_step=${step}`;
-      return apiPrefix + encodeURIComponent(callbackUrl);
+      const links = getConfiguredShortlinks();
+      const safeStep = Math.min(Math.max(Number(step || 1), 1), REQUIRED_SHORTLINKS);
+      return links[safeStep] || DEFAULT_SHORTLINKS[1];
+    }
+
+    function clearFlowState() {
+      storageRemove(PENDING_TOKEN_STORAGE);
+      storageRemove(FLOW_START_STORAGE);
+      storageRemove(FLOW_EXPECTED_STEP_STORAGE);
     }
 
     function escapeHtml(str) {
@@ -1104,32 +1126,44 @@
       }
     }
 
-    async function requestKey(token, uid) {
+    async function requestKey(token, uid, retries = 2) {
       const url = API_URL
         + "?action=generate_key"
         + "&token=" + encodeURIComponent(token)
         + "&uid=" + encodeURIComponent(uid);
 
-      const data = await apiGet(url);
+      let lastErr = null;
+      for (let attempt = 0; attempt <= retries; attempt++) {
+        try {
+          const data = await apiGet(url);
 
-      if (data && data.status === "success" && KEY_PATTERN.test(String(data.key || "").trim().toUpperCase())) {
-        const key = String(data.key).trim().toUpperCase();
-        const finalUid = String(data.uid || uid || "");
-        saveLockedKey(key, token, finalUid);
-        storageRemove(PENDING_TOKEN_STORAGE);
-        cleanAddressBar();
-        showKey(key, finalUid);
-        return;
+          if (data && data.status === "success" && KEY_PATTERN.test(String(data.key || "").trim().toUpperCase())) {
+            const key = String(data.key).trim().toUpperCase();
+            const finalUid = String(data.uid || uid || "");
+            saveLockedKey(key, token, finalUid);
+            clearFlowState();
+            cleanAddressBar();
+            showKey(key, finalUid);
+            return;
+          }
+
+          if (data && data.code === "SHORTLINK_INCOMPLETE") {
+            const done = Number(data.completedSteps || 0);
+            const nextStep = Number(data.nextStep || (done + 1));
+            showShortlinkPrompt(token, uid, done, nextStep, data.nextShortlinkUrl, data.message);
+            return;
+          }
+
+          lastErr = new Error((data && data.message) || "Không nhận được Key từ máy chủ.");
+        } catch (err) {
+          lastErr = err;
+        }
+        if (attempt < retries) {
+          await new Promise(r => setTimeout(r, 1200 * (attempt + 1)));
+        }
       }
 
-      if (data && data.code === "SHORTLINK_INCOMPLETE") {
-        const done = Number(data.completedSteps || 0);
-        const nextStep = Number(data.nextStep || (done + 1));
-        showShortlinkPrompt(token, uid, done, nextStep, data.nextShortlinkUrl, data.message);
-        return;
-      }
-
-      throw new Error((data && data.message) || "Không nhận được Key từ máy chủ.");
+      throw lastErr || new Error("Không nhận được Key từ máy chủ.");
     }
 
     async function runFlow(token, uid, slStep) {
@@ -1141,7 +1175,17 @@
       setBusyUI();
 
       try {
+        const expectedStep = Number(storageGet(FLOW_EXPECTED_STEP_STORAGE) || "1");
         if (slStep >= 1 && slStep <= REQUIRED_SHORTLINKS) {
+          if (slStep !== expectedStep) {
+            handleFailure(
+              token,
+              `Phát hiện nhảy cóc! Bạn đang ở chặng ${expectedStep}/${REQUIRED_SHORTLINKS}, không thể nhảy sang chặng ${slStep}. Vui lòng vượt tuần tự.`,
+              false
+            );
+            return;
+          }
+
           const verifyRes = await apiPost({
             action: "verify_shortlink_step",
             token: token,
@@ -1157,16 +1201,32 @@
           const doneSteps = Number(verifyRes.completedSteps || slStep);
           if (!verifyRes.completedAll && doneSteps < REQUIRED_SHORTLINKS) {
             const nextStep = Number(verifyRes.nextStep || (doneSteps + 1));
+            storageSet(FLOW_EXPECTED_STEP_STORAGE, String(nextStep));
+            const nextLink = buildShortlinkUrl(token, nextStep);
             showShortlinkPrompt(
               token,
               uid,
               doneSteps,
               nextStep,
-              verifyRes.nextShortlinkUrl,
-              verifyRes.message
+              nextLink,
+              `Đã xác nhận chặng ${doneSteps}/${REQUIRED_SHORTLINKS}. Bấm nút để vượt tiếp chặng ${nextStep}/${REQUIRED_SHORTLINKS}.`
             );
             return;
           }
+
+          storageSet(FLOW_EXPECTED_STEP_STORAGE, String(REQUIRED_SHORTLINKS + 1));
+        }
+
+        const startAt = Number(storageGet(FLOW_START_STORAGE) || "0");
+        const elapsedSec = startAt > 0 ? Math.floor((Date.now() - startAt) / 1000) : 0;
+        if (elapsedSec < MIN_TOTAL_FLOW_SEC) {
+          const remain = MIN_TOTAL_FLOW_SEC - elapsedSec;
+          handleFailure(
+            token,
+            `Bạn vượt 3 link quá nhanh (${elapsedSec}s/${MIN_TOTAL_FLOW_SEC}s). Hệ thống từ chối cấp Key — vui lòng thử lại sau ${remain} giây.`,
+            true
+          );
+          return;
         }
 
         await requestKey(token, uid);
